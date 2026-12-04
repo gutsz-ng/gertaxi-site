@@ -977,7 +977,7 @@ ul { list-style: none; }
 .fleet-card p { margin: 10px 0 18px; font-size: clamp(15px, 1vw, 19px); font-weight: 300; line-height: 1.8; color: #333; }
 
 .fleet-quote {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); gap: clamp(30px, 4vw, 80px); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
   padding: clamp(40px, 5vw, 96px) clamp(20px, 6vw, 115px) clamp(70px, 8vw, 150px);
 }
 .fleet-quote h2 { font-size: clamp(32px, 4vw, 78px); font-weight: 700; line-height: 1.12; }
@@ -1770,7 +1770,6 @@ Promise.all(imgs.map(i=&gt;i.decode?i.decode().catch(()=&gt;{}):0).concat([docum
             </form>
           </div>
         </div>
-        <div class="fleet-quote__media"><img loading="lazy" decoding="async" data-clone=".fleet-card[data-model=campione] img" alt="Ônibus Comil da Gertaxi"></div>
       </section>
     </div>
 
