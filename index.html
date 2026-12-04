@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PENDÊNCIAS — atualizado em 02/12/2026 (versão em pasta, otimizada)
+
+  ANTES DE PUBLICAR
+  1. Peso: RESOLVIDO. Imagens na pasta assets/ (WebP), carregamento sob
+     demanda; 1ª carga ~0,4 MB (era 9,5 MB). Ao publicar, enviar a pasta
+     inteira (index.html + assets/) e ativar cache/compressão no servidor.
+  2. FormSubmit: ativar contato@, fretamento@, setor.trafego@ e rhmape@
+     (clicar em "Activate" no 1º envio de cada um, já no domínio final),
+     testar um envio real em cada formulário (inclusive o currículo em
+     anexo) e trocar os e-mails do código pelo código aleatório do serviço.
+
+  CONTEÚDO (depende de você)
+  3. Aviso de Cookies e Política de privacidade: textos de exemplo; trocar
+     pelos textos reais (LGPD).
+  4. Link do YouTube — RESOLVIDO (https://youtube.com/@vadegertaxi).
+  5. Van Sprinter — RESOLVIDO (5 fotos).
+
+  SEO E COMPARTILHAMENTO (dependem do domínio)
+  6. Imagem de compartilhamento: imagem pronta (assets/img/og-gertaxi.jpg) e
+     etiquetas no <head>; domínio vadegertaxi.com.br já configurado; testar colando o link no WhatsApp após publicar.
+  7. Endereço próprio por aba, sitemap e robots.txt.
+
+  ANTES DE DIVULGAR
+  8. Definir hospedagem e domínio.
+  9. Testes em iPhone e Android reais — FEITO (inclui a vinheta em MP4).
+
+  DECIDIDO (sem ação)
+  - Início: campo "Assunto" fica como texto livre.
+  - Fotos do Paradiso G7 com pintura antiga: mantidas.
+  - Não precisa de back end (FormSubmit cuida dos formulários).
+
+  JÁ FEITO
+  - Formulários: Contato por assunto, orçamento de fretamento
+    (-> fretamento@), Início (-> contato@), Trabalhe Conosco (-> rhmape@
+    com currículo em anexo).
+  - Botão de WhatsApp (Início e Serviços), "Ver ônibus" (85 99957-1170).
+  - Galerias da frota (Veículos leves com 5 fotos), favicon, descrição do
+    Google, logo Gertaxi, nova foto dos colaboradores em Trabalhe Conosco.
+  - Mobile: topo de Serviços, "Vamos conversar?", mapa "Onde estamos",
+    botões do Contato padronizados.
+  - Contador "Nossos números" só conta ao chegar na seção.
+  - Vinheta de abertura (formação do G, ~3 s, uma vez por visita).
+  ============================================================
+-->
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAOfUlEQVR42t1ba3Bd1XX+1tr73LeexgQDku1YfgEeU+wmAQzYQN4pk2SwZ9qZNpnpgzShv5r0lR9y6EzSTMn0R6c0dKaQpGSGyAlT6LRJaahuCBRCgSaA35YNsvEDWdb7Ps7Ze63+uOfKkizp3itLBufM3NFImnv23mutvR7f+hZwiR4FSLvBqjDaC6t64ae38ndWBeHX4dFucHxY0/B3FVT97lIKZNFfHG+WASgRZOpSOtB+NcrhSu+lA06WC1Ea4ogpEIBGTIJOQu1xaNMJWnl8CNDz7+2FxXbI9He+hwSgCkIehnbATf7t7bZOL+4O8u5OVd0KxSoTIIdELCKafkfgACkCApxlogNgfp7ZPg1teoE6TxTjdRgAFksQtFgaJ4IHAD22shX23D0i7rdV9DaTRRZQIAQQAs5DAQgIOkXB1Z0QAcZYAIn4UyZ4R0cJ/IRzie8l1wy9Hq9rAAjRtLdcWgGowlQPXuhb0ZkMRu9T8Z8zGVwDUWgB8B4+PiwDIKLaa6pCQZBYRGyTYKQBP0HOGPujqJx8MNE1+PLMPVwyAUzV+tkXu5rbVpz6Msjfzxm0YULhwskNcT0HriOCCBRCBGuaASmSB8wjpUJqd3bj4MmLsQZawOG5ev+io633sC0/yBldi1GF83AAzGIces7lFUKAMW2AFOm0SvDnduXY92bubUkEUDU37bkuIR/sf5AT7k/gFK605AefbS/OBrDIEKRgvsvDa75EN7420eiVoEYPP/Gr9mtTbaXHOetvdUPwUBBRxTNf8jxDoGB42wYrE+aVcLDp3vRvnHmzESHUtfHeXlgi+PL+tk2ptuJznPS3RoNwVNH6u3J4ACAGEWCjQThO+C2JZaPPlvdfuYkIvt7ki+rVfPlg62abLv0XG13uCnBEsBfp2KaFwYu9PqpwNgMrngfcRNNdyY3vvK49MLRrfkugehxe8Y3lXYmW8Z8zyVWuAE+8oNRWUHVQCmYGM03+D17i/ABQEAjaeAQRgQ+yMOLo7fJY+pbMDUP9tRwj1Qh1hLPrszLe/wKn5PpoDJ4bOLxqfCgF2zQIqXjJMuCKECKUYiMIbIAAKQBGgQiVHEIad66qcLYJ1hfMK4aWb8P/vhVh59whcm4B9MLSDjh3JLPHtPp73Tk44vrNXrUiLG4CEBJ8hENE9JyKeclY7AfRKUhiAsgAOpqMnC4LrKwU1RtBsk1VbzY5TaIAuHJjVqcCZ5fBuiH7z0HXxB/MdxVovnvvDub+yFzhHvZDGgEIGtC62hawL1CZ2PxAyH7HjlzzPN2wL6w3OOnxZWuhpd8RdX/IGb3Gj1SuUd1OV1Ey7ZTyw4n77ZrRf5grMvBs9x6AFPraOpF0D8qYetX6NC8CsQHI5oilaB43yNxkOic+F3SM9NIN+8JJLKAHRhUc4wMUYwDnsYJuZeo4e5g6x7/GE+2bpWC/iYDEpsCq8zs1FYgK1DQjJSWMQiUbX+f6rkDVXNzhiulHQ/XdexV4m4PxjgbhEl+07x/tmSxa9gDz3cO5HDDy4Gp1qUdbb5eg/F22smo2X6QKhUJsDgZCgPBjpZHs7vSmgT6t5Cq1BVA1k7CvbVuQKv7cF9UDdR6+GUbK/AZH2c9S19nDi1W/x9ozRHAT+zuuTmUGn+KU3+JG4MnAxAf3NoBFliAF/oVo8NVg1cgzUxVabyKkAMBS2g2jUK3P2dkmGCnzL7nYuoO6zh5WrTjQxajZiaBEcNoLm914/CSPXPFhKfGrtglGPSICyLbBCtMpP574Ej/ylVuCVSPPqMJoN7juPKAqKe1r/oAmwl9ISQU1HI4qxKTAItxvJrIfouvOnurthd0xBRRZ5Py/Uou8sfwqnxt/ybRIh4xSyGS/jSjzdVrzzhkiQH5QOwGa9eUAEPVlH9GBpEaHk5E7ktS5PtHhpLijSeePp8LwYPsHJmGrpc7/4zWiAy13+rPZp8rHWm6c+b+Gq8Gqk9BjK1udO9NnAm33EXS+BEQF3raT8edst103/oC+jIC2IrpEleA0p3YxeEDFxPMV7TsZvNs2o91H8PMeXiE2DXbD1Gdw1Te1BwZblsbs5/ILU8MnEfxCobGKALZXv+w/GaPyWjPNSBGJmG/QuiNlLJ87zCylEIguPspYreB0Xl/eEnjduw2lSiEyl/5VoTYB44ZxOtGUfVx1nICFY3Lv9mMna6/WQ6tAWC0hgPmKD4JHBhaOn6QVZyaqNcNCN9Dd3X1J8YTdu3ej0rMgBVDpvtAOuOhw0z22KXrSjaknmjv5qcR9Mm7Mftp2jT81sxdw+VnA9lixxq+Lg4jOV+gYA+PHUbIIXiWCavfC7+Cjjz6acs6tDuMSyaaNTTLTUoUSI1ZTTUkaO1cauO++3z2lqmTPhzVdUU8EogCkJRzH/919EtgDeqBxAfT09Jhdu3b5MAw3s0m+SBwpEREcUF7czte0x0lJE2FAgvI/AvhiPp83UxOHVqjOjxER4rqQTtOuPX4hMPTUx3siNlOrSVlqi/feiyWlJADk83kw8pPLJ+oB8sAAQUcBAHsuxza2QqdgGzyjDqo3Cit+TR6uOkHA1IfWCABCEwBgJy5DQRAIKCHOAM9bgNAwiGoZAsEDCr1Su7t5sXv1l8L8qcJeGAGA7dunXAEydLIu2w8BKFbi8w9dOQWwuNyeN89fgXw1xtPROJ2hefJv8h5ic8g4V94cxwy+jMyfnXOwzAcAYGBgQBnbK2YsGhySAmS+LHDSCwQKsPs4AYr8ZWMBysxcLpUL3tt9ALB37161Vfef0GVHnLz9tk1ohwshNJdmCYwCQKqf1f5r/xIdJ0rzgY7zo8iqquqgUIXSLBZX04kzKdcZ/CSRsKZclv3VLJCIxBJBtQeG1h0pu77MK5pEB4WQuUybAHZleNuiHX783L2W8C8xErOQeiDI5ZpsFIUgokbLYZTKwMREvT1uVQ5yKjr0bKUoyhsArpIJLq++gp8mlk+rai3pE0JV9fpV1S2PY88r0ogV7Ny5UwAgCNBXKhb+KorcdHELAGZAvPdePAxgmGMvTAp2BmL9te17N1+7ce/v+dJsFqsXnD+ZSdDoWNN/AsD11z+k5yGxbjB9rdIMSaB4kKApqdhkTUgsGgz+LLF+7G9VYSvZ/CW81CfwDJK4EwXUgu8FARgRzqATXUQYryqMZnaC3eH0f5hm+ZgfgwfmBhlVoWwhyhSacmYrrTu3r1F2hqpSPp83eeB8Pgag+nu++kscs/N54Pc/+lDQecsTxeLB5m+klpf/IhxQzwyjNRqmQSvZaDh4OLlu9AuqOrlPmtkMjY7kPmOb3BNudH5coNqGslmwRLyXi50308aDY/X05Bes8Rh4jQ633mMzpSd9WZ0KDNX2AkIBwUlyS3L1yC+n7pGmcnmhAPZeF/jk0ddNWte6IrRWM1IF3rbASIGf4Tev/BTteKt0sSjRbDxjvAxLWxGFB1tvN+nSjyGakqg27U4UPmiG8aP8Y7u2+ImZFSxP8e6KPAzdsC+ECb6OFBGhdqpLDONG4Tgrd8nqgZ+MvnrVctoBFxOgaTGaIVCAtiKK+lo/ZTKlfyfVjET1sUqYAI0IYlN/PVs7cJp2442zWX3T990QvWaysLW6sXFIsm4EjtP+juzykf8JD7XeQQRHBK10exvLFmPI21Qhb+zZye7NXLdJlP6NnOZ8WF+bXBXOtMBIkX+YWD30gvZc6KNozvbT0dbbkSr9zBfVoc72uAq8TcN4ISXiv2Pb/Dd09emBqd3eGILXWepvQh6cBzC1tRYdbf4IW/cAp+WDbrjCPiCuj23KAURBxVBab0ivPt0fM1WlboJEdCj393ZZdL8brJ8dEpMYyLSAfIFOE5uHWTOPUefAkbotoP/aNHT4I6L+j9nqR8EKN94wNykybRT4s/YLdv34w3NFKJqzJb0HjN9cGXh550WTkc1urLENiMAHCRhkAT9GJRA9B6WfqrGvWsIxsA4heXWIoQFCYDIIwhXeyfWq/jaC3m1S+n6Qwo1CQbWd8QUUmXZYP2x+aLsKO+dzylSLIVY6csVamxh/iVVbfRlC3MBGKnQZbxiWsgAsVRjjBXiojgEUgpQASluLHDIx2FQEXAUd1TqKswsF3wQjJd7Luc6bccXBifg9uhCaXOUqHGi5k3Pln2ioVn1j2pjGFotRRWYwm3j12Bt4V/kRB2OmBZTZKvA2AyNCp8Ji87b0+neO1gJuuYZ399oLG2wY+W8ZT+6iBClbsEiDhGQCEcEQwRKBRaAugrow/umgIIAIhip2wgsiSmZhRGjAFVIfiw9vaqFWNReqxvRgw8i/SjH1GQRUCtJg1YUnOrFApn0uJlcQqXADRehtN5L6cHLD8Gsa03sXhStMFAth7fBTfjx9tyidsC2wqnCq7x4wqhV2qQuWwUpoXgknWm5Lbhr+VW8DmSg3oDWnvbCJDUPPczHzIV+yT9s2smxAIpe+O6wKZxMg00zWjdnvvLO/6470hjPHVGEaoejQwsdkCNqf+1NBtJtTmouGJ/v1ZglnDzWeHDGmNR6YCIOv2DVjjy10YIIXcH99heCoRJ1j32KX3SolsyfIENmmSt6uCqdYPMhcFaIKxwSyLTCUICcF+0/sczfZNWOPVWcLFwLTL9rQlPa33iEofxmin+SsEgqAq0Br0iD7W2N6XjVsGpsCxUNTZQL/yGnwreSqkVfftaGpWai1k3N84VvNWw3k86r+t0xCO5E4PzLnXYVfcMHI3MyxuQBAMk6cCoAo7WPmJ+BS36fVgwfeM2NzMym22Hl+WlRPvS/rouI2q/4uEblVVdcbwjKkY/CKqrgdTRuc9AUAhJMg2gtjnjWU+CmObHqZdvzMzbbOe3F0tjof6Kf11fuvaQeNdzjxK8nrVYBrhsRYpjERoCPGmtMQ24/UirfoffvGL+AHLsHo7JJy+aZMii9oPG8Ks/zynyZXBfX0zD06H3/MpR6f/3/dtxysGYIH8wAAAABJRU5ErkJggg==">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/img-4bf55ab40b.webp">
+  <meta name="theme-color" content="#F39521">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gertaxi | Logística e Fretamento</title>
+  <meta name="description" content="Gertaxi: fretamento de ônibus, micro-ônibus e vans em Fortaleza (CE) há mais de 50 anos. Para empresas, eventos e turismo. Solicite seu orçamento.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Gertaxi">
+  <meta property="og:title" content="Gertaxi | Logística e Fretamento">
+  <meta property="og:description" content="Gertaxi: fretamento de ônibus, micro-ônibus e vans em Fortaleza (CE) há mais de 50 anos. Para empresas, eventos e turismo. Solicite seu orçamento.">
+  <!-- Imagem de compartilhamento: domínio definido: vadegertaxi.com.br (usar https; se o site for com www, ajustar aqui) -->
+  <meta property="og:url" content="https://vadegertaxi.com.br/">
+  <meta property="og:image" content="https://vadegertaxi.com.br/assets/img/og-gertaxi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ônibus Gertaxi - Logística e Fretamento">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================
+   GERTAXI — Página Início
+   Layout base do design: 1920px
+   ========================================================== */
+
+:root {
+  --orange: #F39521;
+  --orange-dark: #E58411;
+  --gray: #9E9E9E;
+  --dark: #1E1E1E;
+  --bg: #F9FAFB;
+  --text: #333;
+  --font: "Kanit", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a, button, select, input, textarea, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: rgba(243,149,33,.25); }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1700px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.7vw, 109px);
+}
+
+/* ---------- Cabeçalho ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+}
+.header__bar {
+  height: 18px;
+  background: linear-gradient(90deg, #F97316 0%, #FDBA21 50%, #9CA3AF 100%);
+}
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 139px;
+  padding-inline: clamp(20px, 5.7vw, 109px);
+}
+.header__logo img { width: 108px; height: auto; }
+
+.nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 48px;
+  margin-left: 0;
+}
+@media (min-width: 1201px) and (max-width: 1440px) { .nav { gap: 32px; } }
+.nav__link {
+  font-size: 24px;
+  font-weight: 400;
+  position: relative;
+  padding-block: 6px;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--orange);
+  transition: width .25s;
+}
+.nav__link:hover, .nav__link.active { color: var(--orange-dark); }
+.nav__link:hover::after, .nav__link.active::after { width: 100%; }
+
+.header__toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  width: 44px; height: 44px;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.header__toggle span {
+  display: block;
+  height: 3px;
+  background: var(--dark);
+  border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+.header__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.header__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.header__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: clamp(420px, 46.8vw, 898px);
+  display: flex;
+  align-items: center;
+  background: url("assets/img/img-a76bfba626.webp") center / cover no-repeat;
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,0) 70%);
+}
+.hero__content { position: relative; padding: 4% clamp(20px, 5.7vw, 109px) 0; width: 100%; }
+.hero__title {
+  font-size: clamp(30px, 3.4vw, 64px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+
+/* ---------- Por que escolher ---------- */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  align-items: start;
+  gap: 40px;
+  padding-block: clamp(60px, 9vw, 180px);
+  max-width: 1700px;
+}
+.why__title {
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.5;
+  align-self: center;
+}
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: end;
+}
+.why__item h3 {
+  font-size: clamp(18px, 1.35vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 18px;
+  color: #2b2b2b;
+}
+.why__item p {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: #333;
+  margin-bottom: 26px;
+}
+
+/* Link "Saiba mais →" */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--orange-dark);
+  font-size: 15px;
+  font-weight: 400;
+}
+.link-arrow .arrow {
+  position: relative;
+  width: 40px;
+  height: 1px;
+  background: var(--orange-dark);
+  transition: width .25s;
+}
+.link-arrow .arrow::after {
+  content: "";
+  position: absolute;
+  right: 0; top: -4px;
+  width: 8px; height: 8px;
+  border-top: 1px solid var(--orange-dark);
+  border-right: 1px solid var(--orange-dark);
+  transform: rotate(45deg) translate(-1px, 1px);
+  transform-origin: center;
+}
+.link-arrow:hover .arrow { width: 56px; }
+
+/* ---------- Sobre nós ---------- */
+.about {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 758px) 1fr;
+  align-items: center;
+  padding-block: 60px 100px;
+}
+.about__media {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 29.2vw, 560px);
+  border-radius: 0 94px 12px 0;
+  box-shadow: 0 40px 50px -20px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+.about__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.about__card {
+  margin: 0 clamp(20px, 4.2vw, 80px) 0 clamp(30px, 3.6vw, 70px);
+  padding: clamp(24px, 2.6vw, 50px) clamp(24px, 2.4vw, 46px);
+  background: var(--bg);
+  border-left: 2px solid #D9D9D9;
+  box-shadow: 0 4px 6px rgba(0,0,0,.28);
+}
+.eyebrow {
+  display: block;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .08em;
+  color: var(--orange-dark);
+}
+.about__card h2 {
+  font-size: clamp(32px, 2.5vw, 48px);
+  font-weight: 700;
+  margin: 4px 0 20px;
+}
+.about__card p {
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1.9;
+  margin-bottom: 24px;
+  color: #333;
+}
+
+/* ---------- Segmentos ---------- */
+.section-title {
+  font-size: clamp(36px, 3.4vw, 64px);
+  font-weight: 700;
+  text-align: center;
+}
+.segments { padding-block: clamp(60px, 8vw, 150px) clamp(60px, 6vw, 110px); max-width: 1920px; }
+.segments__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(30px, 5vw, 90px);
+  margin-top: clamp(40px, 4vw, 80px);
+  align-items: start;
+}
+.segment { text-align: center; }
+.segment__icon {
+  width: 120px; height: 120px;
+  object-fit: contain;
+  margin: 0 auto 8px;
+}
+.segment h3 {
+  font-size: clamp(20px, 1.6vw, 30px);
+  font-weight: 600;
+  color: var(--orange);
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+@media (min-width: 1096px) {
+  /* reserva 2 linhas no título para os três textos começarem na mesma altura */
+  .segment h3 { min-height: 2.8em; display: flex; align-items: center; justify-content: center; }
+}
+.segment p {
+  font-size: 16.5px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #333;
+}
+
+/* ---------- Números ---------- */
+.numbers {
+  background: var(--orange);
+  color: #fff;
+  text-align: center;
+  padding-block: 40px 90px;
+}
+.numbers__title {
+  font-size: clamp(36px, 3.4vw, 64px);
+  font-weight: 700;
+}
+.numbers__grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 4.5vw, 90px);
+  margin-top: clamp(30px, 3vw, 60px);
+  flex-wrap: nowrap;
+  padding-inline: 20px;
+}
+.stat { display: flex; flex-direction: column; align-items: center; }
+.stat__value {
+  font-size: clamp(44px, 4vw, 76px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stat__label {
+  font-size: clamp(18px, 1.5vw, 28px);
+  font-weight: 600;
+}
+
+/* ---------- Contato ---------- */
+.contact {
+  max-width: 1500px;
+  padding-block: clamp(60px, 6vw, 110px) clamp(60px, 6vw, 120px);
+  text-align: center;
+}
+.contact__title {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(30px, 2.5vw, 48px);
+  font-weight: 600;
+  padding-bottom: 14px;
+}
+.contact__title::after,
+.contact__title::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 2px;
+  background: var(--orange);
+  transform: translateX(-50%);
+}
+.contact__title::before { bottom: 0; width: 150px; }
+.contact__title::after  { bottom: -12px; width: 210px; }
+
+.contact__text {
+  max-width: 1130px;
+  margin: 24px auto 70px;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 482fr) minmax(0, 867fr);
+  gap: clamp(30px, 5vw, 120px);
+  align-items: stretch;
+  max-width: 1480px;
+  margin-inline: auto;
+}
+.form__fields { display: flex; flex-direction: column; gap: 42px; }
+
+.form input,
+.form textarea {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: .13em;
+  color: var(--dark);
+  background: transparent;
+  border: 1px solid #000;
+  border-radius: 0;
+  padding: 0 24px;
+  height: 63px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form textarea {
+  height: 100%;
+  min-height: 387px;
+  padding: 22px 26px;
+  resize: vertical;
+}
+.form input::placeholder,
+.form textarea::placeholder { color: var(--dark); opacity: 1; }
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--orange-dark);
+  box-shadow: 0 0 0 3px rgba(243,149,33,.25);
+}
+.form .invalid { border-color: #D93025; }
+
+.btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 40px;
+  width: 319px; height: 64px;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--orange);
+  border: 0;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn:hover { background: var(--orange-dark); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+.form__status {
+  grid-column: 1 / -1;
+  min-height: 24px;
+  font-size: 17px;
+  font-weight: 400;
+}
+.form__status.ok  { color: #1E7B34; }
+.form__status.err { color: #D93025; }
+
+/* ---------- Rodapé ---------- */
+.footer { padding: 30px 0 60px; }
+.footer__nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 3.3vw, 66px);
+  flex-wrap: wrap;
+  padding: 20px 20px 24px;
+}
+.footer__nav a {
+  font-size: clamp(24px, 2.5vw, 48px);
+  font-weight: 700;
+  transition: color .2s;
+}
+.footer__nav a:hover { color: var(--orange-dark); }
+
+.footer__line {
+  width: min(85.3%, 1636px);
+  height: 3px;
+  background: var(--orange-dark);
+  margin: 0 auto;
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 30px;
+  width: min(92%, 1700px);
+  margin: 0 auto;
+  padding-top: 40px;
+}
+.footer__contacts { display: flex; flex-direction: column; gap: 14px; align-self: center; }
+.footer__contacts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+.footer__contacts svg { flex: none; width: 22px; height: 22px; fill: var(--dark); margin-top: 3px; }
+.footer__contacts a:hover { color: var(--orange-dark); }
+
+.footer__copy { margin: 34px 20px 0; text-align: center; font-size: 12px; font-weight: 300; line-height: 1.6; color: #777; }
+.footer__logo img { width: 160px; height: auto; }
+
+.footer__right { display: flex; flex-direction: column; align-items: flex-end; gap: 30px; }
+.social { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-right: 6%; }
+.social a { display: block; width: 70px; height: 70px; transition: transform .2s; }
+.social a:hover { transform: scale(1.08); }
+.social svg { width: 100%; height: 100%; fill: var(--orange); }
+.legal { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.legal a { font-size: 18px; font-weight: 300; letter-spacing: .1em; }
+.legal a:hover { color: var(--orange-dark); }
+
+
+/* ==========================================================
+   Sistema de páginas
+   ========================================================== */
+.page { display: none; }
+.page.active { display: block; animation: pageIn .45s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Botões em pílula */
+.pill {
+  display: inline-block;
+  padding: 16px 38px;
+  background: #fff;
+  color: var(--gray);
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: transform .2s, box-shadow .2s;
+}
+.pill:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+
+.btn-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 34px 0 18px;
+  height: 64px;
+  font-family: var(--font);
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--gray);
+  border: 0;
+  border-radius: 6px 40px 40px 6px;
+  cursor: pointer;
+  transition: transform .2s, filter .2s;
+}
+.btn-send svg { width: 30px; height: 30px; fill: currentColor; transition: transform .25s; }
+.btn-send:hover { filter: brightness(.94); }
+.btn-send:hover svg { transform: translateX(6px); }
+.btn-send:disabled { opacity: .6; cursor: wait; }
+.btn-send--light { background: #fff; color: var(--orange-dark); }
+
+/* ==========================================================
+   SOBRE NÓS
+   ========================================================== */
+.banner {
+  height: clamp(170px, 16.7vw, 320px);
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(20px, 5.7vw, 109px);
+  background: url("assets/img/img-4a589215d3.webp") right center / cover no-repeat;
+}
+.banner h1 { font-size: clamp(36px, 3.4vw, 64px); font-weight: 600; color: var(--orange); }
+
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, 990fr) minmax(0, 770fr);
+  gap: clamp(30px, 3.6vw, 70px);
+  align-items: start;
+  padding: clamp(50px, 6vw, 115px) 0 clamp(60px, 6vw, 120px) clamp(20px, 5.7vw, 109px);
+}
+.history__text h2 { font-size: clamp(30px, 2.5vw, 48px); font-weight: 700; margin-bottom: 24px; }
+.history__text p { font-size: clamp(16px, 1.1vw, 21px); font-weight: 300; line-height: 1.9; text-align: justify; margin-bottom: 36px; color: #333; }
+.history__text p.tight { margin-bottom: 0; }
+.history__media {
+  height: clamp(300px, 33vw, 636px);
+  border-top-left-radius: clamp(100px, 12vw, 230px);
+  overflow: hidden;
+}
+.history__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.map { text-align: center; padding: 0 20px; }
+.map h2 { font-size: clamp(30px, 2.5vw, 48px); font-weight: 700; margin-bottom: clamp(0px, 1vw, 20px); }
+.map__frame { display: block; width: min(100%, 1400px); aspect-ratio: 16 / 9; border: 0; margin: 0 auto; background: transparent; }
+@media (max-width: 600px) { .map { padding: 0 8px; } .map__frame { aspect-ratio: 3 / 4.45; } }
+
+.rule { width: min(85%, 1636px); height: 2px; background: var(--orange-dark); margin: clamp(40px, 5vw, 90px) auto; }
+
+.training { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 80px) clamp(70px, 8vw, 150px); }
+.training h2 { text-align: center; font-size: clamp(26px, 2.1vw, 40px); font-weight: 700; }
+.training__intro {
+  max-width: 1190px; margin: 18px auto clamp(40px, 5vw, 90px);
+  text-align: center; font-size: clamp(16px, 1.15vw, 22px); font-weight: 300; line-height: 1.8; color: #333;
+}
+.training__item {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) 1fr;
+  align-items: center;
+  gap: clamp(30px, 4.4vw, 85px);
+  margin: 0 auto clamp(40px, 4vw, 80px);
+  padding-left: clamp(0px, 6vw, 110px);
+}
+.training__item img {
+  width: 100%; aspect-ratio: 1; object-fit: cover;
+  border-radius: 0 0 0 100%;
+}
+.training__item h3 { font-size: clamp(22px, 1.9vw, 36px); font-weight: 600; color: var(--orange); margin-bottom: 18px; }
+.training__item p { font-size: clamp(16px, 1.1vw, 21px); font-weight: 300; line-height: 1.95; color: #333; max-width: 800px; }
+
+/* ==========================================================
+   SERVIÇOS
+   ========================================================== */
+.svc-hero {
+  min-height: clamp(540px, 52vw, 1000px);
+  padding: clamp(280px, 31vw, 595px) clamp(20px, 9.5vw, 180px) 40px;
+  background: #fff url("assets/img/img-07ba025e1f.webp") center -8.9vw / 100% auto no-repeat;
+  text-align: center;
+}
+.svc-hero h1 { font-size: clamp(26px, 2.1vw, 40px); font-weight: 600; margin-bottom: clamp(24px, 3vw, 60px); }
+.svc-hero p { font-size: clamp(16px, 1.35vw, 26px); font-weight: 300; line-height: 1.95; color: #333; }
+
+.svc-cards {
+  display: grid;
+  grid-template-columns: 559fr 546fr 531fr;
+  gap: clamp(20px, 2.7vw, 52px);
+  padding: clamp(30px, 3vw, 60px) clamp(20px, 5vw, 96px) 0;
+  max-width: 1920px; margin: 0 auto;
+  align-items: start;
+}
+.svc-card img { width: 100%; height: clamp(300px, 28.5vw, 548px); object-fit: cover; border-radius: clamp(40px, 4.3vw, 82px); box-shadow: 0 6px 14px rgba(0,0,0,.18); transition: transform .3s; }
+.svc-card:hover img { transform: translateY(-6px); }
+.svc-card h3 { font-size: clamp(20px, 1.4vw, 27px); font-weight: 600; color: var(--orange); margin: 26px 0 6px 10px; }
+.svc-card p { font-size: clamp(16px, 1.15vw, 22px); font-weight: 300; line-height: 1.95; color: #333; margin-left: 10px; max-width: 480px; }
+
+.clients { text-align: center; padding: clamp(70px, 8vw, 150px) clamp(20px, 5vw, 100px) clamp(60px, 7vw, 130px); }
+.clients h2 { font-size: clamp(26px, 2.3vw, 44px); font-weight: 600; color: var(--orange); margin-bottom: 24px; }
+.clients p { font-size: clamp(16px, 1.15vw, 22px); font-weight: 300; line-height: 1.8; color: #333; max-width: 1400px; margin: 0 auto 10px; }
+.clients__cta { display: block; color: var(--orange); font-size: clamp(16px, 1.15vw, 22px); font-weight: 600; margin: clamp(24px, 3vw, 50px) 0; }
+
+/* Logos dos clientes */
+.logos {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: clamp(20px, 2.4vw, 46px) clamp(24px, 3.4vw, 64px);
+  max-width: 1500px; margin: clamp(30px, 4vw, 80px) auto 0;
+}
+.logo-break { flex-basis: 100%; height: 0; }
+.logo-item {
+  display: flex; align-items: center; justify-content: center;
+  height: clamp(60px, 6.3vw, 120px);
+  opacity: 0; transform: translateY(24px) scale(.94);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: var(--d, 0ms);
+}
+.logo-item.in { opacity: 1; transform: none; }
+.logo-item img {
+  height: 100%; width: auto; max-width: clamp(110px, 15vw, 290px); object-fit: contain;
+  filter: grayscale(1); opacity: .8;
+  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+}
+.logo-item:hover img, .logo-item:focus-within img {
+  filter: grayscale(0); opacity: 1; transform: translateY(-6px) scale(1.12);
+}
+
+.talk { position: relative; background: var(--gray); }
+.talk__img { width: 100%; height: auto; min-height: 380px; object-fit: cover; object-position: left center; }
+.talk__content {
+  position: absolute; top: 50%; right: clamp(20px, 6vw, 120px); transform: translateY(-50%);
+  width: min(43%, 820px); color: #fff;
+}
+.talk__content h2 { font-size: clamp(30px, 2.9vw, 56px); font-weight: 700; margin-bottom: 20px; }
+.talk__content p { font-size: clamp(16px, 1.15vw, 22px); font-weight: 300; line-height: 1.95; color: #1E1E1E; margin-bottom: clamp(20px, 2vw, 36px); }
+
+/* ==========================================================
+   TRABALHE CONOSCO
+   ========================================================== */
+.job-hero img { width: 100%; height: auto; min-height: 280px; object-fit: cover; }
+
+.job-intro { padding-top: clamp(50px, 6vw, 115px); }
+.job-intro__top { padding-left: clamp(20px, 5.7vw, 109px); padding-right: 20px; max-width: 1250px; }
+.job-intro h1 { font-size: clamp(30px, 2.5vw, 48px); font-weight: 700; line-height: 1.5; }
+.job-intro h1 span { color: var(--orange); }
+.job-intro h3 { font-size: clamp(16px, 1.3vw, 25px); font-weight: 700; margin: 22px 0 28px; }
+.job-intro__top p, .job-intro__text p { font-size: clamp(17px, 1.45vw, 28px); font-weight: 300; line-height: 2.05; color: #333; }
+.job-intro__bottom {
+  display: grid; grid-template-columns: minmax(0, 42.3vw) minmax(0, 1fr);
+  align-items: end; gap: clamp(20px, 2vw, 40px);
+  margin-top: clamp(30px, 3vw, 60px);
+}
+.job-intro__pic { width: 100%; }
+.job-intro__pic img { display: block; width: 100%; height: auto; }
+.job-intro__text { align-self: center; padding: 0 clamp(20px, 5vw, 90px) 40px 0; }
+.job-intro__text p { margin-bottom: 28px; }
+.job-intro__text b { color: #F9A93C; font-weight: 600; }
+
+.resume {
+  background: linear-gradient(135deg, #F39521 0%, #E8711A 100%);
+  color: #fff; text-align: center;
+  padding: clamp(40px, 4vw, 80px) clamp(20px, 5vw, 190px) clamp(60px, 7vw, 130px);
+}
+.resume h2 { font-size: clamp(28px, 2.5vw, 48px); font-weight: 600; position: relative; padding-bottom: 26px; display: inline-block; }
+.resume h2::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 210px; height: 2px; background: #fff; transform: translateX(-50%); }
+.resume__text { max-width: 1300px; margin: 24px auto clamp(30px, 4vw, 70px); font-size: clamp(16px, 1.25vw, 24px); font-weight: 300; line-height: 1.6; }
+.resume__form {
+  display: grid; grid-template-columns: minmax(0, 482fr) minmax(0, 867fr);
+  gap: clamp(30px, 5vw, 96px); max-width: 1500px; margin: 0 auto; text-align: left; align-items: start;
+}
+.resume__fields { display: flex; flex-direction: column; gap: 36px; }
+.resume__form input[type="text"], .resume__form input[type="email"], .resume__form input[type="tel"], .resume__form textarea, .file {
+  width: 100%; height: 63px;
+  font-family: var(--font); font-size: 18px; font-weight: 300; font-style: italic; letter-spacing: .13em; color: #fff;
+  background: transparent; border: 1px solid #fff; border-radius: 0; padding: 0 22px; outline: none;
+  transition: background .2s, box-shadow .2s;
+}
+.resume__form textarea { height: 172px; padding: 20px 24px; resize: vertical; }
+.resume__form ::placeholder { color: #fff; opacity: 1; }
+.resume__form input:focus, .resume__form textarea:focus, .file:focus-within { background: rgba(255,255,255,.12); box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+.resume__side { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.file { display: flex; align-items: center; justify-content: space-between; max-width: 482px; cursor: pointer; font-size: 18px; letter-spacing: .13em; }
+.file__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file svg { width: 30px; height: 30px; fill: #fff; flex: none; }
+.resume__form .invalid, .file.invalid { border-color: #4A1A00; background: rgba(120,30,0,.25); }
+.resume .form__status { color: #fff; font-weight: 500; }
+.resume .form__status.err { color: #FFE3D0; }
+
+/* ==========================================================
+   CONTATO
+   ========================================================== */
+.ct { position: relative; padding: clamp(40px, 6vw, 115px) 0 0; }
+.ct::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0;
+  height: clamp(330px, 26.1vw, 502px);
+  background: var(--gray);
+  border-radius: 0 0 clamp(120px, 11vw, 220px) clamp(160px, 15vw, 300px);
+}
+.ct__grid {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 588fr) minmax(0, 989fr);
+  gap: clamp(24px, 4.4vw, 84px);
+  max-width: 1664px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 100px);
+  align-items: stretch;
+}
+.ct__card {
+  min-height: clamp(520px, 42.8vw, 821px);
+  background: #fff; border-radius: clamp(40px, 4.5vw, 90px);
+  box-shadow: 0 4px 6px rgba(0,0,0,.25);
+  padding: clamp(28px, 2.8vw, 54px) clamp(24px, 3vw, 58px) clamp(40px, 4vw, 80px);
+}
+.ct__card h2 { font-size: clamp(24px, 1.9vw, 36px); font-weight: 700; }
+.office { margin-top: clamp(26px, 3.2vw, 60px); }
+.ct__where .office:first-of-type { margin-top: clamp(40px, 4.5vw, 86px); }
+.office h3 { font-size: clamp(24px, 1.9vw, 36px); font-weight: 700; margin-bottom: 14px; }
+.office p { font-size: clamp(15px, 1.05vw, 20px); font-weight: 400; line-height: 1.6; max-width: 400px; }
+.office p + p { margin-top: 12px; }
+
+.line-form { margin-top: clamp(24px, 2.6vw, 50px); }
+.line-form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 64px) clamp(20px, 2.2vw, 42px); margin-bottom: clamp(30px, 3.4vw, 64px); }
+.line-form input, .line-form textarea {
+  width: 100%; font-family: var(--font); font-size: 18px; font-weight: 300; font-style: italic; color: var(--dark);
+  background: transparent; border: 0; border-bottom: 4px solid #000; border-radius: 0; padding: 18px 18px 12px; outline: none;
+  transition: border-color .2s, background .2s;
+}
+.line-form textarea { display: block; resize: vertical; min-height: 70px; margin-bottom: 40px; }
+.line-form input:focus, .line-form textarea:focus { border-bottom-color: var(--orange-dark); background: rgba(243,149,33,.07); }
+.line-form ::placeholder { color: #222; opacity: 1; }
+.line-form .invalid { border-bottom-color: #D93025; }
+
+.line-form select {
+  width: 100%;
+  font-family: var(--font); font-size: 18px; font-weight: 300; font-style: italic; color: #222;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center / 22px;
+  border: 0; border-bottom: 4px solid #000; border-radius: 0;
+  padding: 18px 40px 12px 18px; outline: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color .2s, background-color .2s;
+}
+.line-form select:focus { border-bottom-color: var(--orange-dark); background-color: rgba(243,149,33,.07); }
+.line-form select:valid { font-style: normal; font-weight: 400; color: var(--dark); }
+.line-form select option { font-style: normal; font-weight: 400; color: var(--dark); background: #fff; }
+
+.report {
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  background: var(--gray); color: #fff;
+  margin-top: clamp(60px, 11.3vw, 217px); margin-bottom: 0;
+  padding: clamp(40px, 5.2vw, 100px) clamp(24px, 12vw, 250px) clamp(40px, 5.2vw, 100px) clamp(24px, 10.8vw, 208px);
+  min-height: clamp(260px, 21vw, 404px);
+  border-radius: 0 clamp(100px, 16vw, 308px) 0 clamp(100px, 16vw, 308px);
+}
+.report h2 { font-size: clamp(28px, 2.3vw, 44px); font-weight: 700; line-height: 1.45; margin-bottom: 18px; }
+.report p { font-size: clamp(17px, 1.45vw, 28px); font-weight: 400; line-height: 1.6; max-width: 1000px; }
+.report--fleet { margin-top: clamp(40px, 9.3vw, 178px); margin-bottom: clamp(60px, 8vw, 156px); }
+.report--fleet h2 { max-width: 1120px; }
+.report--fleet p { max-width: 760px; }
+.report__btn {
+  flex: none; background: #fff; color: var(--gray);
+  padding: 16px 40px 16px 20px; border-radius: 0 40px 40px 0;
+  font-size: clamp(15px, 1.05vw, 20px); font-weight: 700; white-space: nowrap;
+  transition: transform .2s, box-shadow .2s;
+}
+.report__btn--round { border-radius: 28px; padding: 22px 38px; font-size: clamp(15px, 1.25vw, 24px); }
+.report__btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+
+
+/* ==========================================================
+   LINHA DO TEMPO (Sobre nós)
+   ========================================================== */
+.timeline { padding: 0 clamp(20px, 5vw, 100px) clamp(40px, 6vw, 110px); }
+.tl {
+  --dot: clamp(18px, 1.35vw, 26px);
+  --dot-big: clamp(30px, 2.4vw, 46px);
+  --stem: clamp(60px, 6.8vw, 130px);
+  --L: 4.2s;
+  position: relative; max-width: 1500px; margin: 0 auto;
+  height: clamp(500px, 40vw, 720px); cursor: pointer;
+}
+.tl__line {
+  position: absolute; top: 50%; left: var(--x0); width: var(--w); height: 3px;
+  margin-top: -1.5px; background: var(--orange);
+  transform: scaleX(0); transform-origin: left center;
+}
+.tl.is-playing .tl__line { transform: scaleX(1); transition: transform var(--L) linear; }
+.tl__list { list-style: none; }
+
+.tl__item {
+  --t: calc(var(--f) * var(--L));
+  position: absolute; left: var(--x); width: 21%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.tl__item--up   { bottom: calc(50% - var(--dot) / 2); }
+.tl__item--down { top: calc(50% - var(--dot) / 2); flex-direction: column-reverse; }
+.tl__item--first { --dot: var(--dot-big); }
+
+.tl__dot {
+  flex: none; width: var(--dot); height: var(--dot); border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 0 4px rgba(243,149,33,.18);
+  transform: scale(0);
+}
+.tl__stem {
+  flex: none; width: 0; height: var(--stem);
+  border-left: 3px dotted var(--orange-dark);
+  transform: scaleY(0);
+}
+.tl__item--up .tl__stem   { transform-origin: bottom center; }
+.tl__item--down .tl__stem { transform-origin: top center; }
+
+.tl__body { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 4px; opacity: 0; }
+.tl__item--up .tl__body   { transform: translateY(16px); margin-bottom: 14px; }
+.tl__item--down .tl__body { transform: translateY(-16px); margin-top: 14px; flex-direction: column-reverse; }
+.tl__year { font-size: clamp(22px, 1.8vw, 34px); font-weight: 700; color: var(--orange-dark); line-height: 1; }
+.tl__desc { font-size: clamp(14px, 1.05vw, 19px); font-weight: 400; line-height: 1.5; color: #333; max-width: 22em; }
+
+/* animação (dispara com .is-playing) */
+.tl.is-playing .tl__dot  { transform: scale(1); transition: transform .5s cubic-bezier(.34,1.56,.64,1) var(--t); }
+.tl.is-playing .tl__stem { transform: scaleY(1); transition: transform .55s ease-out calc(var(--t) + .3s); }
+.tl.is-playing .tl__body { opacity: 1; transform: none; transition: opacity .6s ease calc(var(--t) + .65s), transform .6s ease calc(var(--t) + .65s); }
+.tl.is-playing .tl__item--last .tl__dot { animation: tlPulse 2.2s ease-out calc(var(--L) + 1s) infinite; }
+@keyframes tlPulse { 0% { box-shadow: 0 0 0 0 rgba(243,149,33,.55); } 70%,100% { box-shadow: 0 0 0 20px rgba(243,149,33,0); } }
+
+/* celular: linha do tempo vertical */
+@media (max-width: 900px) {
+  .tl { height: auto; --L: 3.6s; padding: 6px 0 6px 0; }
+  .tl__line { top: 6px; bottom: 6px; left: 12px; width: 3px; height: auto; margin: 0;
+    transform: scaleY(0); transform-origin: top center; }
+  .tl.is-playing .tl__line { transform: scaleY(1); }
+  .tl__list { display: flex; flex-direction: column; gap: 34px; }
+  .tl__item, .tl__item--up, .tl__item--down {
+    --t: calc(var(--i) * .5s);
+    position: relative; left: auto; top: auto; bottom: auto; width: auto; transform: none;
+    display: block; text-align: left; padding-left: 52px;
+  }
+  .tl__dot { position: absolute; left: 13.5px; top: 4px; margin-left: calc(var(--dot) / -2); }
+  .tl__item--first .tl__dot { --dot: clamp(26px, 6vw, 34px); }
+  .tl__stem { display: none; }
+  .tl__body, .tl__item--up .tl__body, .tl__item--down .tl__body {
+    flex-direction: column-reverse; align-items: flex-start; margin: 0; padding: 0; gap: 8px; transform: translateX(14px);
+  }
+  .tl.is-playing .tl__body { transform: none; }
+  .tl__year { font-size: 26px; }
+  .tl__desc { font-size: 16px; max-width: none; }
+}
+
+/* Botões das áreas cinza: ficam laranja ao passar o mouse / focar */
+.pill, .btn-send:not(.btn-send--light), .report__btn {
+  transition: background-color .25s ease, color .25s ease, transform .2s ease, box-shadow .2s ease, filter .2s;
+}
+.pill:hover, .pill:focus-visible,
+.report__btn:hover, .report__btn:focus-visible {
+  background: var(--orange); color: #fff;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+}
+.btn-send:not(.btn-send--light):hover, .btn-send:not(.btn-send--light):focus-visible {
+  background: var(--orange); filter: none;
+}
+.pill:focus-visible, .report__btn:focus-visible, .btn-send:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+
+/* ==========================================================
+   NOSSA FROTA
+   ========================================================== */
+.link-arrow { background: none; border: 0; padding: 0; font-family: var(--font); cursor: pointer; }
+
+.fleet-hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(24px, 3.6vw, 70px);
+  padding: clamp(40px, 5.2vw, 100px) clamp(20px, 5.7vw, 109px) clamp(30px, 3vw, 60px);
+}
+.fleet-hero__media { border-radius: clamp(28px, 2.5vw, 48px); overflow: hidden; aspect-ratio: 3 / 2; box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+.fleet-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.fleet-hero h1 { font-size: clamp(38px, 4.6vw, 88px); font-weight: 700; line-height: 1.14; }
+.fleet-intro {
+  padding: 0 clamp(20px, 9.6vw, 184px); font-size: clamp(16px, 1.45vw, 28px); font-weight: 300;
+  line-height: 2.05; color: #333;
+}
+
+.fleet-grid {
+  display: grid; grid-template-columns: repeat(3, clamp(240px, 19.6vw, 376px)); justify-content: space-between;
+  gap: clamp(40px, 3.8vw, 74px) 20px;
+  max-width: 1920px; margin: 0 auto; padding: clamp(50px, 5.5vw, 105px) clamp(20px, 9.6vw, 184px) clamp(60px, 7vw, 130px);
+}
+.fleet-card__photo {
+  position: relative; display: block; width: 100%; aspect-ratio: 376 / 251; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: clamp(28px, 2.5vw, 48px); overflow: hidden; background: #e9e9e9;
+  box-shadow: 0 6px 16px rgba(0,0,0,.14); transition: box-shadow .3s, transform .3s;
+}
+.fleet-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.fleet-card__photo:hover, .fleet-card__photo:focus-visible { box-shadow: 0 12px 28px rgba(0,0,0,.22); transform: translateY(-4px); }
+.fleet-card__photo:hover img { transform: scale(1.07); }
+.fleet-card__photo:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.fleet-card__zoom {
+  position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--orange); display: grid; place-items: center; opacity: 0; transform: scale(.7);
+  transition: opacity .25s, transform .25s;
+}
+.fleet-card__zoom svg { width: 24px; height: 24px; fill: #fff; }
+.fleet-card__photo:hover .fleet-card__zoom, .fleet-card__photo:focus-visible .fleet-card__zoom { opacity: 1; transform: none; }
+@media (hover: none) { .fleet-card__zoom { opacity: 1; transform: none; } }
+.fleet-card__photo--empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+  background: linear-gradient(135deg, #FDF1E0, #FBDDB4); color: var(--orange-dark);
+}
+.fleet-card__photo--empty svg { width: 22%; fill: var(--orange); opacity: .85; }
+.fleet-card__photo--empty span { font-size: clamp(14px, 1vw, 18px); font-weight: 500; }
+
+.fleet-card h3 { margin-top: clamp(18px, 1.8vw, 34px); font-size: clamp(20px, 1.5vw, 28px); font-weight: 600; line-height: 1.4; color: #2b2b2b; }
+.fleet-card p { margin: 10px 0 18px; font-size: clamp(15px, 1vw, 19px); font-weight: 300; line-height: 1.8; color: #333; }
+
+.fleet-quote {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); gap: clamp(30px, 4vw, 80px); align-items: center;
+  padding: clamp(40px, 5vw, 96px) clamp(20px, 6vw, 115px) clamp(70px, 8vw, 150px);
+}
+.fleet-quote h2 { font-size: clamp(32px, 4vw, 78px); font-weight: 700; line-height: 1.12; }
+.fleet-quote__main > p { margin-top: clamp(18px, 2vw, 38px); font-size: clamp(16px, 1.35vw, 26px); font-weight: 400; line-height: 2.3; color: #444; max-width: 40em; }
+.fleet-quote__card {
+  margin-top: clamp(24px, 2.6vw, 50px); background: #fff; border-radius: clamp(40px, 4.7vw, 90px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.2); padding: clamp(26px, 3vw, 58px) clamp(22px, 4vw, 77px) clamp(30px, 3.5vw, 66px);
+}
+.line-form [hidden] { display: none !important; }
+.line-form select:has(option[value=""]:checked) { font-style: italic; font-weight: 300; color: #222; }
+.fleet-quote__card h3 { font-size: clamp(22px, 1.6vw, 30px); font-weight: 700; }
+.fleet-quote__card .line-form { margin-top: clamp(20px, 2vw, 38px); }
+.fleet-quote__card .line-form__grid { margin-bottom: 0; align-items: end; }
+.fleet-quote__card .line-form textarea { margin-bottom: 0; min-height: 64px; }
+.line-form__send { display: flex; justify-content: flex-end; }
+.fleet-quote__media { border-radius: clamp(28px, 2.5vw, 48px); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+.fleet-quote__media img { width: 100%; height: 100%; object-fit: cover; }
+
+.pill--orange { background: var(--orange); color: #fff; border: 0; cursor: pointer; font-family: var(--font); }
+.pill--orange:hover, .pill--orange:focus-visible { background: var(--orange-dark); color: #fff; }
+
+/* Foto ampliada */
+.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; font-family: var(--font); color: var(--dark); }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 28px); }
+.lightbox::backdrop { background: rgba(15,15,15,.88); backdrop-filter: blur(3px); }
+.lightbox__fig {
+  margin: 0; width: min(92vw, 1100px); max-height: 94vh; background: #fff; border-radius: 28px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: lbIn .3s ease both;
+}
+@keyframes lbIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+.lightbox__stage { position: relative; display: flex; align-items: center; justify-content: center; background: #111; height: min(62vh, 640px); }
+.lightbox__stage img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox__ph { display: none; flex-direction: column; align-items: center; gap: 14px; color: #fff; font-size: 20px; }
+.lightbox__ph svg { width: 110px; fill: var(--orange); }
+.lightbox__stage.is-empty img { display: none; }
+.lightbox__stage.is-empty .lightbox__ph { display: flex; }
+.lightbox__count { position: absolute; left: 16px; bottom: 14px; padding: 4px 12px; border-radius: 20px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; }
+.lightbox__count:empty { display: none; }
+.lightbox figcaption { padding: 22px clamp(20px, 3vw, 36px) 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.lightbox figcaption h3 { flex: 1 1 100%; font-size: clamp(20px, 1.8vw, 28px); font-weight: 600; }
+.lightbox figcaption p { flex: 1 1 280px; font-size: 17px; font-weight: 300; line-height: 1.7; color: #333; }
+.lightbox__close {
+  position: fixed; top: 16px; right: 20px; z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,.18); border: 0; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; transition: background .2s;
+}
+.lightbox__close:hover { background: var(--orange); }
+.lightbox__nav {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.18); color: #fff; font-size: 38px; line-height: 1; padding-bottom: 4px; transition: background .2s;
+}
+.lightbox__nav:hover { background: var(--orange); }
+.lightbox__nav[hidden] { display: none; }
+
+/* Menu em hambúrguer a partir de 1100px (agora são 6 itens) */
+@media (max-width: 1100px) {
+  .header__inner { height: 100px; }
+  .header__logo img { width: 80px; }
+  .header__toggle { display: flex; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0; transform: none; margin: 0;
+    flex-direction: column; gap: 0; background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,.12);
+    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+  }
+  .nav.open { max-height: 460px; }
+  .nav__link { padding: 16px 24px; font-size: 20px; border-top: 1px solid #eee; }
+  .nav__link::after { display: none; }
+}
+@media (max-width: 900px) {
+  .fleet-hero { grid-template-columns: 1fr; }
+  .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; justify-content: stretch; }
+  .fleet-quote { grid-template-columns: 1fr; }
+  .fleet-quote__media { max-width: 460px; }
+  .fleet-quote .line-form__grid { grid-template-columns: 1fr; }
+  .lightbox__nav { position: fixed; bottom: 14px; z-index: 2; }
+  .lightbox__nav--prev { left: 14px; }
+  .lightbox__nav--next { right: 14px; }
+}
+@media (max-width: 560px) {
+  .fleet-grid { grid-template-columns: 1fr; }
+  .lightbox__stage { height: min(48vh, 420px); }
+}
+
+/* ==========================================================
+   Janela de avisos legais
+   ========================================================== */
+.legal-dialog {
+  border: 0; border-radius: 24px; padding: 40px 44px; width: min(92vw, 720px); max-height: 85vh; overflow: auto;
+  font-family: var(--font); color: var(--dark); box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  margin: auto;
+}
+.legal-dialog::backdrop { background: rgba(0,0,0,.55); }
+.legal-dialog h2 { font-size: 30px; font-weight: 700; margin-bottom: 16px; color: var(--orange-dark); }
+.legal-dialog p { font-weight: 300; line-height: 1.8; margin-bottom: 14px; }
+.legal-dialog__close { position: absolute; top: 14px; right: 18px; background: none; border: 0; font-size: 38px; line-height: 1; cursor: pointer; color: #555; }
+.legal-dialog__close:hover { color: var(--orange-dark); }
+
+/* ==========================================================
+   Responsivo
+   ========================================================== */
+@media (max-width: 1200px) {
+  .nav { gap: 28px; margin-left: 0; }
+  .nav__link { font-size: 20px; }
+  .why { grid-template-columns: 1fr; }
+  .why__grid { align-items: start; }
+  .about { grid-template-columns: 1fr; gap: 50px; padding-top: 0; }
+  .about__media { max-width: 600px; }
+  .about__card { margin: 0 24px; }
+  .history { grid-template-columns: 1fr; padding-right: clamp(20px, 5.7vw, 109px); }
+  .history__media { height: 420px; border-radius: 0 0 0 0; border-top-left-radius: 120px; }
+  .ct__grid { grid-template-columns: 1fr; }
+  .report { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 900px) {
+  .header__inner { height: 100px; }
+  .header__logo img { width: 80px; }
+  .header__toggle { display: flex; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0; transform: none; margin: 0;
+    flex-direction: column; gap: 0; background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,.12);
+    max-height: 0; overflow: hidden; transition: max-height .3s ease;
+  }
+  .nav.open { max-height: 400px; }
+  .nav__link { padding: 16px 24px; font-size: 20px; border-top: 1px solid #eee; }
+  .nav__link::after { display: none; }
+
+  .why__grid, .segments__grid, .svc-cards { grid-template-columns: 1fr; }
+  .form, .resume__form { grid-template-columns: 1fr; }
+  .form textarea { min-height: 220px; }
+  .numbers__grid { flex-wrap: wrap; }
+  .training__item { grid-template-columns: 1fr; padding-left: 0; }
+  .training__item img { max-width: 320px; }
+  .job-intro__bottom { grid-template-columns: 1fr; }
+  .job-intro__pic { max-width: 560px; }
+  .job-intro__text { padding: 0 24px 40px; }
+  .talk__img { min-height: 520px; }
+  .talk__content { position: static; transform: none; width: 100%; padding: 30px 24px 50px; }
+  .talk { display: flex; flex-direction: column; }
+  .talk__img { display: none; }
+  .talk { justify-content: center; min-height: 440px; }
+  .talk__content { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 64px 28px 68px; }
+  .talk__content h2 { font-size: 34px; line-height: 1.15; margin-bottom: 20px; white-space: nowrap; }
+  .talk__content p { font-size: 18px; line-height: 1.7; max-width: 440px; margin-bottom: 32px; }
+  .talk__content .pill { width: 100%; max-width: 340px; justify-content: center; text-align: center; }
+  .svc-hero { background-size: 150% auto; background-position: 82% 0; background-repeat: no-repeat; min-height: 0; padding-top: 76vw; }
+  .svc-hero p { line-height: 1.7; }
+  .svc-hero h1 { font-size: 26px; line-height: 1.25; }
+  .line-form__grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer__contacts li { text-align: left; }
+  .footer__right { align-items: center; }
+  .social { flex-direction: row; margin: 0; }
+  .social a { width: 54px; height: 54px; }
+  .legal { align-items: center; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  .hero { min-height: 380px; }
+  .numbers__grid { flex-direction: column; gap: 28px; }
+  .btn { width: 100%; max-width: 319px; }
+  .contact__text { letter-spacing: .04em; font-size: 16px; }
+  .form input, .form textarea, .resume__form input, .resume__form textarea, .file { letter-spacing: .06em; }
+  .logo-item img { max-width: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+  .logo-item { opacity: 1; transform: none; }
+}
+
+
+/* Botões das faixas cinza (Canal de denúncias / Frota): mesmo formato e tamanho */
+.report__btn, .report__btn--round { border-radius: 28px; padding: 22px 38px; font-size: clamp(15px, 1.25vw, 24px); font-weight: 700; text-align: center; box-sizing: border-box; min-width: 290px; }
+@media (max-width: 900px) { .report__btn, .report__btn--round { display: block; width: 100%; max-width: 340px; } }
+/* ---------- Vinheta de abertura ---------- */
+.intro { position: fixed; inset: 0; z-index: 99999; background: #fff; display: flex; align-items: center; justify-content: center; opacity: 1; transition: opacity .5s ease; }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro video { width: 100%; height: 100%; object-fit: contain; display: block; }
+html.intro-on, html.intro-on body { overflow: hidden; }
+@media (max-width: 900px) and (orientation: portrait) { .intro video { transform: scale(1.3); } }
+
+/* Desktop: imagens em alta qualidade (quem usa computador costuma ter conexão rápida) */
+@media (min-width: 1024px) {
+  .hero   { background-image: url("assets/img/hd/img-a76bfba626.webp"); }
+  .banner { background-image: url("assets/img/hd/img-4a589215d3.webp"); }
+  .svc-hero { background-image: url("assets/img/hd/img-07ba025e1f.webp"); }
+}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true" hidden>
+  <video id="introVideo" muted playsinline preload="auto" disablepictureinpicture src="assets/video/vinheta-rapida.mp4"></video>
+</div>
+<script>
+/* Vinheta de abertura: toca uma vez por visita (sessão). Para mudar:
+   INTRO_ONCE=false faz tocar em toda abertura. A vinheta dura ~1,8 s e some sozinha. */
+(function () {
+  var INTRO_ONCE = true;
+  var el = document.getElementById('intro'), v = document.getElementById('introVideo');
+  var root = document.documentElement, done = false;
+  function finish() {
+    if (done) return; done = true;
+    el.classList.add('out'); root.classList.remove('intro-on');
+    try { v.pause(); } catch (e) {}
+    setTimeout(function () { el.remove(); }, 800);
+  }
+  var skip = false;
+  try { skip = INTRO_ONCE && sessionStorage.getItem('gtxIntro') === '1'; } catch (e) {}
+  try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) skip = true; } catch (e) {}
+  if (skip) { el.remove(); return; }
+  el.hidden = false; root.classList.add('intro-on');
+  try { sessionStorage.setItem('gtxIntro', '1'); } catch (e) {}
+  v.addEventListener('ended', finish);
+  v.addEventListener('error', finish);
+  var p = v.play(); if (p && p.catch) p.catch(finish);
+  setTimeout(function () { if (!done && v.currentTime === 0) finish(); }, 3000);   // se o vídeo não iniciar
+  setTimeout(finish, 4000);                                                          // segurança
+})();
+</script>
+
+  <!-- ================= CABEÇALHO (compartilhado) ================= -->
+  <header class="header">
+    <div class="header__bar"></div>
+    <div class="header__inner">
+      <a href="#inicio" class="header__logo" aria-label="Gertaxi - Início">
+        <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-65934459c0.webp"><img src="assets/img/img-65934459c0.webp" alt="Gertaxi Logística e Fretamento"></picture>
+      </a>
+
+      <button class="header__toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#inicio" class="nav__link">Início</a>
+        <a href="#sobre-nos" class="nav__link">Sobre nós</a>
+        <a href="#servicos" class="nav__link">Serviços</a>
+        <a href="#nossa-frota" class="nav__link">Nossa Frota</a>
+        <a href="#trabalhe-conosco" class="nav__link">Trabalhe Conosco</a>
+        <a href="#contato" class="nav__link">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =====================================================
+         PÁGINA: INÍCIO
+         ===================================================== -->
+    <div class="page" data-page="inicio" data-title="Início">
+
+      <section class="hero">
+        <div class="hero__content">
+          <h1 class="hero__title">
+            Há mais de 50 anos<br>
+            transportando sonhos<br>
+            com qualidade e segurança.
+          </h1>
+        </div>
+      </section>
+
+      <section class="why container">
+        <h2 class="why__title">Por que escolher<br>a Gertaxi?</h2>
+        <div class="why__grid">
+          <article class="why__item">
+            <h3>Pontualidade e Controle em Tempo Real</h3>
+            <p>Monitoramento ativo 24/7 para garantir que seus colaboradores cheguem no horário, com previsibilidade total de rotas.</p>
+            <a href="#servicos" class="link-arrow">Saiba mais <span class="arrow"></span></a>
+          </article>
+          <article class="why__item">
+            <h3>Frota Moderna e Segura</h3>
+            <p>Veículos rigorosamente revisados, com planos de manutenção preventiva que asseguram viagens seguras e confortáveis.</p>
+            <a href="#servicos" class="link-arrow">Saiba mais <span class="arrow"></span></a>
+          </article>
+          <article class="why__item">
+            <h3>Conforto e Bem-Estar a Bordo</h3>
+            <p>Transporte corporativo de alto padrão que valoriza o tempo de descanso do seu colaborador.</p>
+            <a href="#servicos" class="link-arrow">Saiba mais <span class="arrow"></span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="about__media">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-ae298f946e.webp"><img loading="lazy" decoding="async" src="assets/img/img-ae298f946e.webp" alt="Ônibus Gertaxi em frente a um navio de cruzeiro no porto"></picture>
+        </div>
+        <div class="about__card">
+          <span class="eyebrow">SOBRE NÓS</span>
+          <h2>Quem somos?</h2>
+          <p>
+            Fundada nos anos 70 por Geraldo Neves e seu filho Everardo, a Gertaxi nasceu como a maior
+            frota de táxis do Ceará e evoluiu para se consolidar como uma das maiores referências em
+            fretamento e transporte corporativo do país. Com mais de 50 anos de história, combinamos
+            tradição, pontualidade e uma frota moderna — de vans a ônibus executivos climatizados — para
+            atender desde operações industriais contínuas em múltiplos turnos até demandas escolares e
+            multinacionais, sempre com foco em segurança, arrojo e excelência.
+          </p>
+          <a href="#sobre-nos" class="link-arrow">Saiba mais <span class="arrow"></span></a>
+        </div>
+      </section>
+
+      <section class="segments container">
+        <h2 class="section-title">Nossos segmentos</h2>
+        <div class="segments__grid">
+          <article class="segment">
+            <img loading="lazy" decoding="async" src="assets/img/img-ba2d032781.webp" alt="" class="segment__icon">
+            <h3>Fretamento Corporativo Contínuo</h3>
+            <p>Solução estratégica para o transporte diário de equipes em indústrias, polos logísticos, centros de distribuição e escritórios. Operações planejadas 24 horas para cobrir múltiplos turnos com itinerários inteligentes, garantindo pontualidade rigorosa, redução direta do absenteísmo e segurança total no trajeto casa-trabalho.</p>
+          </article>
+          <article class="segment">
+            <img loading="lazy" decoding="async" src="assets/img/img-60e705fa08.webp" alt="" class="segment__icon">
+            <h3>Fretamento Eventual e Executivo</h3>
+            <p>Logística dedicada para demandas pontuais corporativas de pequeno a grande porte. Atendimento personalizado para congressos, feiras, convenções empresariais, visitas técnicas, traslados executivos <em>(transfers aeroporto-hotel)</em> e mobilidade exclusiva para delegações e diretorias.</p>
+          </article>
+          <article class="segment">
+            <img loading="lazy" decoding="async" src="assets/img/img-471daea614.webp" alt="" class="segment__icon">
+            <h3>Turismo, Receptivo e Viagens Especiais</h3>
+            <p>Transporte rodoviário com alto padrão de comodidade para viagens intermunicipais e interestaduais, excursões pedagógicas, grupos religiosos e eventos sociais ou esportivos. Estrutura completa para turismo receptivo com frota moderna de micro-ônibus e ônibus executivos — equipados com poltronas reclináveis soft, ar-condicionado de alta capacidade, amplo bagageiro e motoristas experientes em rotas turísticas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="numbers">
+        <h2 class="numbers__title">Nossos números</h2>
+        <div class="numbers__grid">
+          <div class="stat"><strong class="stat__value" data-target="50" data-prefix="">50</strong><span class="stat__label">anos no mercado</span></div>
+          <div class="stat"><strong class="stat__value" data-target="360" data-prefix="+ ">+ 360</strong><span class="stat__label">veículos em operação</span></div>
+          <div class="stat"><strong class="stat__value" data-target="680" data-prefix="+ ">+ 680</strong><span class="stat__label">colaboradores(as) próprios</span></div>
+          <div class="stat"><strong class="stat__value" data-target="535" data-prefix="+ ">+ 535</strong><span class="stat__label">mil embarques mensais</span></div>
+        </div>
+      </section>
+
+      <section class="contact container">
+        <h2 class="contact__title">Envie sua mensagem</h2>
+        <p class="contact__text">
+          Conte com a solidez e a pontualidade da Gertaxi para a mobilidade da sua empresa ou evento.
+          O nosso time operacional e comercial está pronto para atender à sua solicitação com agilidade.
+        </p>
+        <form class="form js-form" data-to="contato@gertaxi.com.br" data-subject="Mensagem pelo site (Início)" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="form__fields">
+            <input type="text"  name="nome"      data-label="Nome" placeholder="Seu nome*" required autocomplete="name">
+            <input type="email" name="email"     data-label="E-mail" placeholder="Seu e-mail*" required autocomplete="email">
+            <input type="tel"   name="telefone"  data-label="Telefone" placeholder="Número para contato" autocomplete="tel">
+            <input type="text"  name="assunto"   data-label="Tipo de serviço / Assunto" placeholder="Tipo de serviço/Assunto">
+          </div>
+          <textarea name="mensagem" data-label="Mensagem" placeholder="Detalhes da Solicitação / Mensagem*" required></textarea>
+          <button type="submit" class="btn">ENVIAR MENSAGEM</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PÁGINA: SOBRE NÓS
+         ===================================================== -->
+    <div class="page" data-page="sobre-nos" data-title="Sobre nós">
+
+      <section class="banner banner--sobre">
+        <h1>Sobre nós</h1>
+      </section>
+
+      <section class="history">
+        <div class="history__text">
+          <h2>Nossa história</h2>
+          <p>A Gertaxi foi criada em meados da década de setenta pelo seu fundador, <b><i>Sr. Geraldo Neves da Silveira</i></b> e o seu primeiro filho <b><i>Everardo</i></b>. No início de suas atividades, a empresa trabalhava com frotas de táxis e, entre 1970 e 1975, tornou-se a maior companhia desse segmento no Ceará.</p>
+          <p>Daí o nome Gertaxi, que significa a junção do nome dos fundadores e o serviço de táxi oferecido naquela época. A empresa teve início das suas atividades com o transporte de pessoas, a partir da frota de táxis, seguindo o objetivo traçado em oferecer o serviço de atendimento aos clientes, iniciou-se as atividades de fretamento de ônibus, prestando serviços para algumas empresas da região de Fortaleza-CE.</p>
+          <p class="tight">Na década de oitenta com o aumento da demanda de locação de ônibus fez com que a Gertaxi adquirisse novos veículos, proporcionando as primeiras aquisições de veículos com ar condicionado para atender a crescente procura de ônibus para o turismo.<br>Desde então a empresa é destaque em seu crescimento no mercado de fretamento, atuando em vários estados do Brasil por meio de serviços de qualidade e de pontualidade.</p>
+        </div>
+        <div class="history__media">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-4a3a37b267.webp"><img loading="lazy" decoding="async" src="assets/img/img-4a3a37b267.webp" alt="Ônibus Gertaxi e passageiros no embarque"></picture>
+        </div>
+      </section>
+
+      <section class="timeline" aria-label="Linha do tempo da Gertaxi">
+        <div class="tl" id="timeline" title="Clique para repetir a animação">
+          <div class="tl__line" aria-hidden="true" style="--x0:11.7%;--w:74.9%"></div>
+          <ol class="tl__list">
+          <li class="tl__item tl__item--up tl__item--first" style="--x:11.7%;--f:0.0;--i:0">
+            <div class="tl__body"><p class="tl__desc">Início da nossa história, foi fundada a Gertaxi pelo Sr Geraldo Neves da Silveira</p><strong class="tl__year">1970</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          <li class="tl__item tl__item--down" style="--x:26.3%;--f:0.195;--i:1">
+            <div class="tl__body"><p class="tl__desc">Primeiras aquisições de ônibus. Início de suas atividades do fretamento.</p><strong class="tl__year">1980</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          <li class="tl__item tl__item--up" style="--x:40.2%;--f:0.381;--i:2">
+            <div class="tl__body"><p class="tl__desc">Fortalecimento no mercado se destacando pelo serviço e frota diferenciada.</p><strong class="tl__year">2000</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          <li class="tl__item tl__item--down" style="--x:54.3%;--f:0.569;--i:3">
+            <div class="tl__body"><p class="tl__desc">Abrimos novas filiais expandindo para a Bahia e Maranhão.</p><strong class="tl__year">2010</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          <li class="tl__item tl__item--up" style="--x:68.2%;--f:0.754;--i:4">
+            <div class="tl__body"><p class="tl__desc">Superação e solidez: mantivemos a operação firme diante dos desafios globais, modernizando processos e conquistando novos contratos estratégicos.</p><strong class="tl__year">2020</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          <li class="tl__item tl__item--down tl__item--last" style="--x:86.6%;--f:1.0;--i:5">
+            <div class="tl__body"><p class="tl__desc">Segunda geração e comemora 50 anos no mercado de transportes e fretamento. Expandindo nossas filiais e totalizando mais de 360 veículos em nossa frota.</p><strong class="tl__year">2026</strong></div>
+            <span class="tl__stem" aria-hidden="true"></span>
+            <span class="tl__dot" aria-hidden="true"></span>
+          </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="map">
+        <h2>Onde estamos:</h2>
+        <iframe class="map__frame" id="mapFrame" title="Mapa do Brasil animado: unidades no Ceará, Bahia e Maranhão" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Mapa do Brasil – Motion&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Kanit:wght@300;700&amp;display=swap&quot;&gt;
+&lt;style&gt;
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#F9FAFB}
+body{display:flex;align-items:center;justify-content:center}
+#stage{width:min(100vw,177.78vh);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#F9FAFB}
+#map{position:relative;height:92%;aspect-ratio:1/1;opacity:0}
+#map img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#base{mix-blend-mode:multiply;z-index:5}
+.fill{z-index:1;clip-path:circle(0% at 50% 50%)}
+#map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:6;pointer-events:none}
+#legend{display:none}
+@media (max-width:600px){
+#map svg{display:none}
+#stage{width:100vw;aspect-ratio:auto;height:100%;flex-direction:column;justify-content:center;gap:6px}
+#map{height:auto;width:min(94vw,440px)}
+#legend{display:flex !important;flex-direction:column;gap:12px;width:min(86vw,340px);padding-bottom:4px}
+.li{opacity:0;display:flex;flex-direction:column;border-left:4px solid #F39521;padding:1px 0 1px 12px;font-family:Kanit,system-ui,sans-serif;text-align:left}
+.li b{color:#F39521;font-size:21px;font-weight:700;line-height:1.2}
+.li span{color:#3a3a3a;font-size:15px;font-weight:300;line-height:1.3}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id=&quot;stage&quot; title=&quot;Clique para repetir&quot;&gt;
+ &lt;div id=&quot;map&quot;&gt;
+  &lt;img class=&quot;fill&quot; id=&quot;CE&quot; src=&quot;assets/img/img-2d0c494f20.webp&quot; alt=&quot;&quot;&gt;
+  &lt;img class=&quot;fill&quot; id=&quot;BA&quot; src=&quot;assets/img/img-5029938bc9.webp&quot; alt=&quot;&quot;&gt;
+  &lt;img class=&quot;fill&quot; id=&quot;MA&quot; src=&quot;assets/img/img-dbabca5cb6.webp&quot; alt=&quot;&quot;&gt;
+  &lt;img id=&quot;base&quot; src=&quot;assets/img/img-9e4b868b93.webp&quot; alt=&quot;Mapa do Brasil&quot;&gt;
+ &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const isN=()=&gt;window.matchMedia(&#x27;(max-width:600px)&#x27;).matches;
+const IDS=[&#x27;CE&#x27;,&#x27;BA&#x27;,&#x27;MA&#x27;], START=[2,3.1,4.2], FILL=.8, TOTAL=11.5;
+const SHIFT=-14, SHIFT_T=5.4, CALL_T=[6.4,7.3,8.2];
+const CALL={
+ CE:{t:&#x27;Ceará&#x27;,s:&#x27;Pecém e Fortaleza&#x27;},
+ BA:{t:&#x27;Bahia&#x27;,s:&#x27;Salvador e Camaçari&#x27;},
+ MA:{t:&#x27;Maranhão&#x27;,s:&#x27;Açailândia e Santa Inês&#x27;,ly:6,ex:88}
+};
+const NS=&#x27;http://www.w3.org/2000/svg&#x27;, DARK=&#x27;#3a3a3a&#x27;, ORANGE=&#x27;#F39521&#x27;;
+const mk=(n,a,p)=&gt;{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+function build(){
+  {const lg=document.createElement(&#x27;div&#x27;);lg.id=&#x27;legend&#x27;;IDS.forEach(id=&gt;{const c=CALL[id],el=document.createElement(&#x27;div&#x27;);el.className=&#x27;li&#x27;;el.innerHTML=&#x27;&lt;b&gt;&#x27;+c.t+&#x27;&lt;/b&gt;&lt;span&gt;&#x27;+c.s+&#x27;&lt;/span&gt;&#x27;;lg.appendChild(el);c.el=el});document.getElementById(&#x27;stage&#x27;).appendChild(lg)}
+  const svg=mk(&#x27;svg&#x27;,{viewBox:&#x27;0 0 100 100&#x27;},map);
+  IDS.forEach(id=&gt;{
+    const o=info[id],c=CALL[id],ly=c.ly!==undefined?c.ly:o.y;
+    const d=c.ex?`M${o.x} ${o.y} L${c.ex} ${ly} L108 ${ly}`:`M${o.x} ${o.y} L108 ${ly}`;
+    c.path=mk(&#x27;path&#x27;,{d,pathLength:1,fill:&#x27;none&#x27;,stroke:DARK,&#x27;stroke-width&#x27;:.5,&#x27;stroke-linejoin&#x27;:&#x27;round&#x27;,&#x27;stroke-dasharray&#x27;:&#x27;1 2&#x27;,&#x27;stroke-dashoffset&#x27;:1},svg);
+    c.dot=mk(&#x27;circle&#x27;,{cx:o.x,cy:o.y,r:0,fill:&#x27;#fff&#x27;,stroke:DARK,&#x27;stroke-width&#x27;:.5},svg);
+    c.head=mk(&#x27;polygon&#x27;,{points:`110,${ly} 107.6,${ly-1.2} 107.6,${ly+1.2}`,fill:DARK,opacity:0},svg);
+    c.g=mk(&#x27;g&#x27;,{opacity:0},svg);
+    const t1=mk(&#x27;text&#x27;,{x:113,y:ly+1.7,&#x27;font-size&#x27;:4.8,&#x27;font-weight&#x27;:700,fill:ORANGE,&#x27;font-family&#x27;:&#x27;Kanit,system-ui,sans-serif&#x27;},c.g);t1.textContent=c.t;
+    const t2=mk(&#x27;text&#x27;,{x:113,y:ly+6.6,&#x27;font-size&#x27;:3.3,&#x27;font-weight&#x27;:300,fill:DARK,&#x27;font-family&#x27;:&#x27;Kanit,system-ui,sans-serif&#x27;},c.g);t2.textContent=c.s;
+  });
+}
+function callouts(t){
+  if(isN()){IDS.forEach((id,k)=&gt;{const c=CALL[id],u=ease(cl((t-START[k]-FILL)/.5));c.el.style.opacity=u;c.el.style.transform=&#x27;translateY(&#x27;+(12*(1-u))+&#x27;px)&#x27;});return}
+  IDS.forEach((id,k)=&gt;{
+    const c=CALL[id],s=CALL_T[k],p=ease(cl((t-s)/.7));
+    c.path.setAttribute(&#x27;stroke-dashoffset&#x27;,1-p);
+    c.dot.setAttribute(&#x27;r&#x27;,1.3*cl((t-s)/.2));
+    c.head.setAttribute(&#x27;opacity&#x27;,cl((t-s-.6)/.15));
+    const u=ease(cl((t-s-.6)/.5));
+    c.g.setAttribute(&#x27;opacity&#x27;,u);
+    c.g.setAttribute(&#x27;transform&#x27;,`translate(${-3*(1-u)} 0)`);
+  });
+}
+const map=document.getElementById(&#x27;map&#x27;), info={};
+const ease=t=&gt;t&lt;.5?2*t*t:1-Math.pow(-2*t+2,2)/2, cl=v=&gt;Math.max(0,Math.min(1,v));
+function analyse(img){
+  const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement(&#x27;canvas&#x27;);
+  c.width=w;c.height=h;const x=c.getContext(&#x27;2d&#x27;);x.drawImage(img,0,0);
+  const d=x.getImageData(0,0,w,h).data;let sx=0,sy=0,n=0;
+  for(let y=0;y&lt;h;y+=2)for(let i=0;i&lt;w;i+=2){if(d[(y*w+i)*4+3]&gt;128){sx+=i;sy+=y;n++}}
+  const cx=sx/n,cy=sy/n;let r=0;
+  for(let y=0;y&lt;h;y+=2)for(let i=0;i&lt;w;i+=2){if(d[(y*w+i)*4+3]&gt;128)r=Math.max(r,Math.hypot(i-cx,y-cy))}
+  return {x:cx/w*100,y:cy/h*100,r:r/w*100*1.05};
+}
+function frame(now){
+  const t=(now-t0)/1000, a=ease(cl(t));
+  const sh=ease(cl((t-SHIFT_T)/.8));
+  map.style.opacity=a; map.style.transform=&#x27;translateX(&#x27;+((isN()?0:SHIFT)*sh)+&#x27;%) scale(&#x27;+(.95+.05*a)+&#x27;)&#x27;;
+  callouts(t);
+  IDS.forEach((id,k)=&gt;{
+    const o=info[id], e=document.getElementById(id), p=ease(cl((t-START[k])/FILL));
+    e.style.clipPath=&#x27;circle(&#x27;+(p*o.r)+&#x27;% at &#x27;+o.x+&#x27;% &#x27;+o.y+&#x27;%)&#x27;;
+    const q=cl((t-START[k]-FILL)/.4);
+    e.style.transformOrigin=o.x+&#x27;% &#x27;+o.y+&#x27;%&#x27;;
+    e.style.transform=&#x27;scale(&#x27;+(1+.03*Math.sin(q*Math.PI))+&#x27;)&#x27;;
+  });
+  if(t&lt;TOTAL)requestAnimationFrame(frame);
+}
+let ready=false,pending=false;
+window.addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data===&#x27;gertaxi-map-play&#x27;){ready?play():pending=true}});
+let t0;
+function play(){t0=performance.now();requestAnimationFrame(frame)}
+document.getElementById(&#x27;stage&#x27;).addEventListener(&#x27;click&#x27;,play);
+const imgs=[...document.querySelectorAll(&#x27;img&#x27;)];
+Promise.all(imgs.map(i=&gt;i.decode?i.decode().catch(()=&gt;{}):0).concat([document.fonts.load(&#x27;700 1em Kanit&#x27;).catch(()=&gt;{}),document.fonts.load(&#x27;300 1em Kanit&#x27;).catch(()=&gt;{})])).then(()=&gt;{
+  const PRE={&quot;CE&quot;: {&quot;x&quot;: 87.636, &quot;y&quot;: 27.222, &quot;r&quot;: 7.331}, &quot;BA&quot;: {&quot;x&quot;: 81.668, &quot;y&quot;: 46.187, &quot;r&quot;: 16.537}, &quot;MA&quot;: {&quot;x&quot;: 73.097, &quot;y&quot;: 26.939, &quot;r&quot;: 13.731}};IDS.forEach(id=&gt;{try{info[id]=analyse(document.getElementById(id))}catch(e){info[id]=PRE[id]}});
+  build();
+  ready=true;
+  if(window.top===window||pending)play();
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
+      </section>
+
+      <div class="rule"></div>
+
+      <section class="training">
+        <h2>Colaboradores com Treinamentos Contínuos</h2>
+        <p class="training__intro">Ciente da responsabilidade de transportar vidas, investimos em treinamentos contínuos que visam o aprimoramento constante de nossos profissionais, garantindo uma performance de excelência nas ruas, estradas e no dia a dia.</p>
+
+        <article class="training__item">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-69d9a8e267.webp"><img loading="lazy" decoding="async" src="assets/img/img-69d9a8e267.webp" alt="Treinamento de atendimento e acessibilidade"></picture>
+          <div>
+            <h3>Atendimento ao Cliente e Acessibilidade</h3>
+            <p>A excelência no relacionamento com o passageiro é um pilar fundamental para a Gertaxi. Capacitação contínua em cordialidade, comunicação clara e empatia para garantir viagens seguras, acolhedoras e de alto padrão, incluindo preparo específico para prestar suporte humanizado e seguro a passageiros com mobilidade reduzida ou necessidades especiais.</p>
+          </div>
+        </article>
+        <article class="training__item">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-01b0918944.webp"><img loading="lazy" decoding="async" src="assets/img/img-01b0918944.webp" alt="Treinamento de direção defensiva"></picture>
+          <div>
+            <h3>Direção Defensiva e Preventiva</h3>
+            <p>Os motoristas são instruídos a antecipar e evitar situações de risco no trânsito, adotando uma postura prudente e segura ao volante. O objetivo é reduzir a probabilidade de acidentes e garantir a integridade física de passageiros e demais usuários das vias.</p>
+          </div>
+        </article>
+        <article class="training__item">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-6be24bda1f.webp"><img loading="lazy" decoding="async" src="assets/img/img-6be24bda1f.webp" alt="Treinamento de primeiros socorros e combate a incêndio"></picture>
+          <div>
+            <h3>Primeiros Socorros e Combate a Incêndio</h3>
+            <p>Estar preparado para agir em situações de emergência é essencial. Os profissionais da Gertaxi recebem noções de primeiros socorros para que possam prestar o primeiro atendimento em caso de necessidade até a chegada do socorro especializado, além da capacitação no uso correto de extintores para conter princípios de incêndio.</p>
+          </div>
+        </article>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PÁGINA: SERVIÇOS
+         ===================================================== -->
+    <div class="page" data-page="servicos" data-title="Serviços">
+
+      <section class="svc-hero">
+        <h1>Como podemos contribuir com a sua empresa?</h1>
+        <p>Oferecemos soluções sob medida em transporte corporativo e fretamento contínuo, com foco em pontualidade, segurança e integração total à rotina da sua empresa. Atuamos com rigorosa excelência operacional e frota moderna, garantindo que sua equipe chegue com conforto e pontualidade todos os dias, permitindo que você foque 100% no que move o seu negócio.</p>
+      </section>
+
+      <section class="svc-cards">
+        <article class="svc-card">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-a59fac3667.webp"><img loading="lazy" decoding="async" src="assets/img/img-a59fac3667.webp" alt="Ônibus Gertaxi em evento corporativo"></picture>
+          <h3>Eventos e ações corporativas</h3>
+          <p>Planejamento logístico e coordenação de viagens para convenções, congressos, feiras e ações de incentivo.</p>
+        </article>
+        <article class="svc-card">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-630733b9a4.webp"><img loading="lazy" decoding="async" src="assets/img/img-630733b9a4.webp" alt="Turistas embarcando em ônibus Gertaxi"></picture>
+          <h3>Turismo e Transporte Receptivo</h3>
+          <p>Transfers aeroportuários, deslocações turísticas com veículos confortáveis e motoristas capacitados.</p>
+        </article>
+        <article class="svc-card">
+          <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-3d94652e78.webp"><img loading="lazy" decoding="async" src="assets/img/img-3d94652e78.webp" alt="Comboio de ônibus de fretamento contínuo"></picture>
+          <h3>Fretamento Contínuo e Corporativo</h3>
+          <p>Transporte diário e pontual para empresas e indústrias, otimizando horários de turnos e reduzindo o absenteísmo.</p>
+        </article>
+      </section>
+
+      <section class="clients">
+        <h2>Grandes empresas movem seus colaboradores com a Gertaxi</h2>
+        <p>As principais marcas e indústrias confiam na Gertaxi para garantir o transporte seguro, pontual e eficiente dos seus colaboradores.</p>
+        <p>Somos o parceiro estratégico de quem move o mercado com responsabilidade, conforto e excelência operacional.</p>
+        <strong class="clients__cta">Conheça alguns de nossos clientes!</strong>
+
+        <ul class="logos">
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-1953c8d5ad.webp" alt="Amazon"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-ca24543685.webp" alt="Assaí Atacadista"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-a42c2cb347.webp" alt="ArcelorMittal"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-3ab97b1e42.webp" alt="Grupo Aço Cearense"></li>
+          <li class="logo-break"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-96a9c5f095.webp" alt="Diamante Geração de Energia"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-afe2487a9d.webp" alt="Gerdau"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-9dba9d39fb.webp" alt="Dibra - Dias Branco Participações"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-d984ed4706.webp" alt="Detran-CE"></li>
+          <li class="logo-break"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-58a64bfe72.webp" alt="M. Dias Branco"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-8e765276ef.webp" alt="Umana"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-deb3ca897b.webp" alt="Prefeitura de Paracuru"></li>
+          <li class="logo-break"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-7aaf18d5ae.webp" alt="Vale"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-f9abbd9390.webp" alt="VL"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-4dbe9e0daa.webp" alt="Prefeitura de Paraipaba"></li>
+          <li class="logo-item"><picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-656540865b.webp"><img loading="lazy" decoding="async" src="assets/img/img-656540865b.webp" alt="Governo do Estado do Ceará - Secretaria do Planejamento e Gestão"></picture></li>
+          <li class="logo-break"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-d6a4f0c2fc.webp" alt="Casas Bahia"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-2e3284ddf8.webp" alt="Ambev"></li>
+          <li class="logo-item"><img loading="lazy" decoding="async" src="assets/img/img-2c0f4dceed.webp" alt="3 Corações"></li>
+        </ul>
+      </section>
+
+      <section class="talk">
+        <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-3a2f77e488.webp"><img loading="lazy" decoding="async" src="assets/img/img-3a2f77e488.webp" alt="" class="talk__img"></picture>
+        <div class="talk__content">
+          <h2>Vamos conversar?</h2>
+          <p>Agende uma conversa com o nosso time e descubra como as nossas soluções de fretamento e transporte corporativo podem otimizar a logística e a mobilidade da sua empresa.</p>
+          <a href="#contato" class="pill">Entrar em contato!</a>
+        </div>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PÁGINA: NOSSA FROTA
+         ===================================================== -->
+    <div class="page" data-page="nossa-frota" data-title="Nossa Frota">
+
+      <section class="fleet-hero">
+        <div class="fleet-hero__media"><img loading="lazy" decoding="async" data-clone=".fleet-card[data-model=g7] img" alt="Ônibus Marcopolo da Gertaxi"></div>
+        <h1>Conheça<br>nossa frota</h1>
+      </section>
+      <p class="fleet-intro">Contamos com uma frota moderna e diversificada para melhor atender com excelência às necessidades de cada cliente. Nossos veículos são cuidadosamente selecionados para garantir o melhor conforto, segurança e eficiência operacional, oferecendo o suporte ideal para a sua viagem ou para o fretamento da sua empresa.</p>
+
+      <section class="fleet-grid">
+          <article class="fleet-card" data-model="g7">
+            <button type="button" class="fleet-card__photo" data-model="g7" aria-label="Ampliar foto: Ônibus Marcopolo Paradiso G7">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-74a26c4c1e.webp"><img loading="lazy" decoding="async" src="assets/img/img-74a26c4c1e.webp" alt="Ônibus executivo Marcopolo Paradiso G7 nas cores da Gertaxi" style="object-position:50% 50%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Ônibus Marcopolo Paradiso G7</h3>
+            <p>Ônibus executivo Marcopolo G7 de 42 ou 50 lugares.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="g7">Saiba mais <span class="arrow"></span></button>
+          </article>
+          <article class="fleet-card" data-model="invictus">
+            <button type="button" class="fleet-card__photo" data-model="invictus" aria-label="Ampliar foto: Ônibus Comil Invictus 1200">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-fc9b86eafc.webp"><img loading="lazy" decoding="async" src="assets/img/img-fc9b86eafc.webp" alt="Ônibus executivo Comil Invictus 1200 da Gertaxi" style="object-position:50% 55%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Ônibus Comil Invictus 1200</h3>
+            <p>Ônibus executivo Comil de 50 lugares.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="invictus">Saiba mais <span class="arrow"></span></button>
+          </article>
+          <article class="fleet-card" data-model="campione">
+            <button type="button" class="fleet-card__photo" data-model="campione" aria-label="Ampliar foto: Ônibus Comil Campione e Versatile V4">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-53a46974a8.webp"><img loading="lazy" decoding="async" src="assets/img/img-53a46974a8.webp" alt="Ônibus executivo Comil Campione e Versatile V4 da Gertaxi" style="object-position:50% 59%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Ônibus Comil Campione e Versatile V4</h3>
+            <p>Ônibus executivo Comil de 45 a 50 lugares.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="campione">Saiba mais <span class="arrow"></span></button>
+          </article>
+          <article class="fleet-card" data-model="micro">
+            <button type="button" class="fleet-card__photo" data-model="micro" aria-label="Ampliar foto: Micro Marcopolo Senior ou Comil Piá">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-377fdd0adf.webp"><img loading="lazy" decoding="async" src="assets/img/img-377fdd0adf.webp" alt="Micro-ônibus Marcopolo Senior da Gertaxi" style="object-position:50% 46%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Micro Marcopolo Senior ou Comil Piá</h3>
+            <p>Micro-ônibus com ou sem banheiro, de 28 a 33 poltronas.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="micro">Saiba mais <span class="arrow"></span></button>
+          </article>
+          <article class="fleet-card" data-model="sprinter">
+            <button type="button" class="fleet-card__photo" data-model="sprinter" aria-label="Ampliar foto: Van Sprinter">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-9bc7069f41.webp"><img loading="lazy" decoding="async" src="assets/img/img-9bc7069f41.webp" alt="Van Mercedes-Benz Sprinter da Gertaxi" style="object-position:50% 55%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Van Sprinter</h3>
+            <p>Van com até 18 poltronas e portas automáticas.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="sprinter">Saiba mais <span class="arrow"></span></button>
+          </article>
+          <article class="fleet-card" data-model="leves">
+            <button type="button" class="fleet-card__photo" data-model="leves" aria-label="Ampliar foto: Veículos leves">
+              <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-7cb90efb7f.webp"><img loading="lazy" decoding="async" src="assets/img/img-7cb90efb7f.webp" alt="Dois carros leves da frota Gertaxi: sedã e picape" style="object-position:46% 50%"></picture>
+              <span class="fleet-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 1 0 14 15.5l.27.28v.79l5 5 1.5-1.5-5-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Zm2.5-4.5h-2v-2h-1v2h-2v1h2v2h1v-2h2v-1Z"/></svg></span>
+            </button>
+            <h3>Veículos leves</h3>
+            <p>Modelos para a sua operação, atendendo às necessidades específicas da sua empresa.</p>
+            <button type="button" class="link-arrow fleet-card__more" data-model="leves">Saiba mais <span class="arrow"></span></button>
+          </article>
+      </section>
+
+      <section class="fleet-quote" id="fretamentoForm">
+        <div class="fleet-quote__main">
+          <h2>Deseja realizar um fretamento de ônibus?</h2>
+          <p>Preencha o formulário abaixo e entraremos em contato com mais informações</p>
+
+          <div class="fleet-quote__card">
+            <h3>Solicitação de orçamento</h3>
+            <form class="line-form js-form" data-to="fretamento@gertaxi.com.br" data-subject="Orçamento de aluguel de ônibus" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <div class="line-form__grid">
+                <input type="text"  name="nome"     data-label="Nome completo" placeholder="Nome completo*" required autocomplete="name">
+                <input type="tel"   name="telefone" data-label="Telefone para contato" placeholder="Telefone ou WhatsApp*" required autocomplete="tel">
+                <input type="email" name="email"    data-label="E-mail" placeholder="E-mail*" required autocomplete="email">
+                <input type="text"  name="saida"    data-label="Data de saída" data-datetime="date" placeholder="Data de saída*" required autocomplete="off">
+                <input type="text"  name="origem"   data-label="Endereço de saída" placeholder="Endereço de saída*" required autocomplete="off">
+                <input type="text"  name="destino"  data-label="Endereço de destino" placeholder="Endereço de destino*" required autocomplete="off">
+                <select name="passageiros" data-label="Quantidade de passageiros" aria-label="Quantidade de passageiros" required>
+                  <option value="" disabled selected hidden>Quantidade de passageiros*</option>
+                    <option value="1">1 passageiro</option>
+                    <option value="2">2 passageiros</option>
+                    <option value="3">3 passageiros</option>
+                    <option value="4">4 passageiros</option>
+                    <option value="5">5 passageiros</option>
+                    <option value="6">6 passageiros</option>
+                    <option value="7">7 passageiros</option>
+                    <option value="8">8 passageiros</option>
+                    <option value="9">9 passageiros</option>
+                    <option value="10">10 passageiros</option>
+                    <option value="11">11 passageiros</option>
+                    <option value="12">12 passageiros</option>
+                    <option value="13">13 passageiros</option>
+                    <option value="14">14 passageiros</option>
+                    <option value="15">15 passageiros</option>
+                    <option value="16">16 passageiros</option>
+                    <option value="17">17 passageiros</option>
+                    <option value="18">18 passageiros</option>
+                    <option value="19">19 passageiros</option>
+                    <option value="20">20 passageiros</option>
+                    <option value="21">21 passageiros</option>
+                    <option value="22">22 passageiros</option>
+                    <option value="23">23 passageiros</option>
+                    <option value="24">24 passageiros</option>
+                    <option value="25">25 passageiros</option>
+                    <option value="26">26 passageiros</option>
+                    <option value="27">27 passageiros</option>
+                    <option value="28">28 passageiros</option>
+                    <option value="29">29 passageiros</option>
+                    <option value="30">30 passageiros</option>
+                    <option value="31">31 passageiros</option>
+                    <option value="32">32 passageiros</option>
+                    <option value="33">33 passageiros</option>
+                    <option value="34">34 passageiros</option>
+                    <option value="35">35 passageiros</option>
+                    <option value="36">36 passageiros</option>
+                    <option value="37">37 passageiros</option>
+                    <option value="38">38 passageiros</option>
+                    <option value="39">39 passageiros</option>
+                    <option value="40">40 passageiros</option>
+                    <option value="41">41 passageiros</option>
+                    <option value="42">42 passageiros</option>
+                    <option value="43">43 passageiros</option>
+                    <option value="44">44 passageiros</option>
+                    <option value="45">45 passageiros</option>
+                    <option value="46">46 passageiros</option>
+                    <option value="47">47 passageiros</option>
+                    <option value="48">48 passageiros</option>
+                    <option value="49">49 passageiros</option>
+                    <option value="50">50 passageiros</option>
+                    <option value="Mais de 50">Mais de 50 passageiros</option>
+                </select>
+                <select name="tipo_servico" data-label="Tipo de serviço" data-other="tipo_servico_outro" aria-label="Tipo de serviço">
+                  <option value="" disabled selected hidden>Tipo de serviço</option>
+                  <option>Excursão</option>
+                  <option>Passeio escolar</option>
+                  <option>Turismo</option>
+                  <option>Transfer</option>
+                  <option>City tour</option>
+                  <option>Outro</option>
+                </select>
+                <input type="text"  name="tipo_servico_outro" data-label="Outro tipo de serviço" placeholder="Qual tipo de serviço?*" hidden autocomplete="off">
+                <div class="line-form__send">
+                  <button type="submit" class="btn-send">ENVIAR <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+                </div>
+              </div>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <div class="fleet-quote__media"><img loading="lazy" decoding="async" data-clone=".fleet-card[data-model=campione] img" alt="Ônibus Comil da Gertaxi"></div>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PÁGINA: TRABALHE CONOSCO
+         ===================================================== -->
+    <div class="page" data-page="trabalhe-conosco" data-title="Trabalhe Conosco">
+
+      <section class="job-hero">
+        <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-ffc2c750da.webp"><img loading="lazy" decoding="async" src="assets/img/img-ffc2c750da.webp" alt="Colaboradores da Gertaxi em ações e eventos"></picture>
+      </section>
+
+      <section class="job-intro">
+        <div class="job-intro__top">
+          <h1>Muito prazer,<br>#Somos<span>Gertaxi</span></h1>
+          <h3>Paixão que move a estrada, cuidado que transporta vidas.</h3>
+          <p>Na Gertaxi, somos mais de 680 profissionais dedicados a transformar o transporte de passageiros em uma experiência segura e eficiente. Movemos muito mais do que trajetos: movemos a produtividade das empresas, a confiança dos nossos parceiros e o futuro de milhares de trabalhadores.</p>
+        </div>
+        <div class="job-intro__bottom">
+          <div class="job-intro__pic"><picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-1504822873.webp"><img loading="lazy" decoding="async" src="assets/img/img-1504822873.webp" alt="Dois colaboradores da Gertaxi sorrindo"></picture></div>
+          <div class="job-intro__text">
+            <p>A força da Gertaxi está em cada profissional que dedica o seu dia a conectar destinos e transformar a mobilidade de milhares de trabalhadores com rigor e paixão.</p>
+            <p>Valorizamos a confiança mútua, a inclusão e o crescimento de quem faz a nossa história acontecer todos os dias. É com pessoas comprometidas que inovamos o transporte e elevamos o padrão de cada viagem.</p>
+            <p>Quer fazer parte desse caminho com a gente? <b>#VemSerGertaxi</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="resume">
+        <h2>Envie seu currículo</h2>
+        <p class="resume__text">Promovemos um ambiente seguro, colaborativo e inovador. Acreditamos que o respeito, a dedicação e o cuidado com as pessoas impulsionam a excelência da nossa operação.</p>
+
+        <form class="resume__form js-form" data-to="rhmape@gertaxi.com.br" data-subject="Currículo — Trabalhe Conosco" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+          <div class="resume__fields">
+            <input type="text"  name="nome"     data-label="Nome" placeholder="Seu nome*" required autocomplete="name">
+            <input type="email" name="email"    data-label="E-mail" placeholder="Seu e-mail*" required autocomplete="email">
+            <input type="tel"   name="telefone" data-label="Telefone" placeholder="Número para contato" autocomplete="tel">
+            <input type="text"  name="vaga"     data-label="Vaga de interesse" placeholder="Vaga interessado">
+          </div>
+          <div class="resume__side">
+            <textarea name="mensagem" data-label="Mensagem" placeholder="Sua mensagem"></textarea>
+            <label class="file">
+              <input type="file" name="curriculo" data-label="Currículo" accept=".pdf,.doc,.docx" hidden>
+              <span class="file__name">Anexe o seu currículo</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 1.5L18.5 9H13V3.5ZM12 19v-6l-2.3 2.3-1.4-1.4L12 10.2l3.7 3.7-1.4 1.4L12 13v6h0Z" fill-rule="evenodd"/></svg>
+            </label>
+            <button type="submit" class="btn-send btn-send--light">ENVIAR <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+
+
+    <!-- =====================================================
+         PÁGINA: CONTATO
+         ===================================================== -->
+    <div class="page" data-page="contato" data-title="Contato">
+
+      <section class="ct">
+        <div class="ct__grid">
+          <aside class="ct__card ct__where">
+            <h2>Onde estamos</h2>
+            <div class="office">
+              <h3>Fortaleza</h3>
+              <p>Rua Newton Craveiro, 107 - Messejana, Fortaleza - CE, 60824-220</p>
+            </div>
+            <div class="office">
+              <h3>Bahia</h3>
+              <p>Rua Dr. Jorge Costa Andrade, 110 - Águas Claras, Salvador - BA, 41310-260</p>
+            </div>
+            <div class="office">
+              <h3>Maranhão</h3>
+              <p>Av. Santa Luzia, 97 – Vila São Francisco, Açailândia - MA, 65930-000.</p>
+              <p>Avenida Presidente Castelo Branco, COHEB - Santa Inês - MA, 65304-110.</p>
+            </div>
+          </aside>
+
+          <div class="ct__card ct__form">
+            <h2>Envie sua mensagem</h2>
+            <form class="line-form js-form" data-route="assunto" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <div class="line-form__grid">
+                <input type="text"  name="nome"     placeholder="Seu nome" required autocomplete="name">
+                <input type="email" name="email"    placeholder="Endereço de e-mail" required autocomplete="email">
+                <input type="tel"   name="telefone" placeholder="Número para contato" autocomplete="tel">
+                <select name="assunto" required>
+                  <option value="" disabled selected hidden>Assunto</option>
+                  <option>Orçamento - Fretamento Contínuo</option>
+                  <option>Orçamento – Fretamento Eventual/Turismo</option>
+                  <option>Achados e Perdidos</option>
+                  <option>Reclamação</option>
+                  <option>Vaga de emprego</option>
+                  <option>Elogios e Sugestões</option>
+                  <option>Contato de Fornecedores / Parcerias</option>
+                  <option>Outros Assuntos</option>
+                </select>
+              </div>
+              <textarea name="mensagem" placeholder="Sua mensagem" required rows="2"></textarea>
+              <button type="submit" class="btn-send">ENVIAR <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="report">
+        <div class="report__text">
+          <h2>Canal de denúncias</h2>
+          <p>Espaço seguro e confidencial para relatos de assédio, discriminação ou qualquer violação de direitos no ambiente de trabalho.</p>
+        </div>
+        <a href="#" class="report__btn" id="reportBtn">CLIQUE PARA ACESSAR</a>
+      </section>
+
+      <section class="report report--fleet">
+        <div class="report__text">
+          <h2>Adquira veículos da nossa frota com procedência e padrão de operação Gertaxi.</h2>
+          <p>Ônibus seminovos revisados, com histórico de manutenção garantido e prontos para rodar.</p>
+        </div>
+        <a href="#" class="report__btn report__btn--round" id="fleetBtn">VER ÔNIBUS DISPONÍVEIS</a>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ================= RODAPÉ (compartilhado) ================= -->
+  <footer class="footer">
+    <nav class="footer__nav" aria-label="Rodapé">
+      <a href="#sobre-nos">Sobre Nós</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#nossa-frota">Nossa Frota</a>
+      <a href="#trabalhe-conosco">Trabalhe Conosco</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="footer__line"></div>
+
+    <div class="footer__inner">
+      <ul class="footer__contacts">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <a href="https://maps.app.goo.gl/nCd3mDJWQMztvfmT6" target="_blank" rel="noopener noreferrer">Rua Newton Craveiro, 107 - Messejana,<br>Fortaleza - CE, 60824-220</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.1L2 22l5-1.6A9.95 9.95 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.5.05-1.15.25-3.9-.8-3.3-1.3-5.4-4.6-5.55-4.8-.15-.2-1.3-1.75-1.3-3.3s.8-2.3 1.1-2.65c.3-.3.65-.4.85-.4h.6c.2 0 .45-.05.7.55.25.6.85 2.1.95 2.25.1.15.15.35.05.55-.1.2-.15.35-.3.55-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.7 1.2 1.5 1.9 1.05.9 1.9 1.2 2.2 1.35.3.15.45.1.6-.05.2-.2.7-.8.9-1.1.2-.3.35-.25.6-.15.25.1 1.6.75 1.9.9.3.15.45.2.55.35.1.1.1.75-.15 1.45Z"/></svg>
+          <a href="https://wa.me/5585999920578" target="_blank" rel="noopener noreferrer">(85) 99992-0578</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+          <a href="tel:+558534745511">(85) 3474-5511</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+          <a href="mailto:contato@gertaxi.com.br">contato@gertaxi.com.br</a>
+        </li>
+      </ul>
+
+      <a href="#inicio" class="footer__logo" aria-label="Voltar ao início">
+        <picture><source media="(min-width:1024px)" srcset="assets/img/hd/img-65934459c0.webp"><img loading="lazy" decoding="async" src="assets/img/img-65934459c0.webp" alt="Gertaxi Logística e Fretamento"></picture>
+      </a>
+
+      <div class="footer__right">
+        <div class="social">
+          <a href="https://www.instagram.com/vadegertaxi/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5A4.5 4.5 0 1 0 12 16.5 4.5 4.5 0 0 0 12 7.5Zm0 2A2.5 2.5 0 1 1 12 14.5 2.5 2.5 0 0 1 12 9.5Zm5.2-3.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z" fill-rule="evenodd"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/grupo-gertaxi?originalSubdomain=br" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.8 7.5v9h2.9v-9H5.8Zm1.45-4.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm3.45 4.3v9h2.8v-4.7c0-1.2.5-2 1.6-2 1 0 1.4.7 1.4 2v4.7h2.9v-5.3c0-2.4-1.3-3.9-3.3-3.9-1.2 0-2.1.6-2.6 1.4V9.5h-2.8Z" fill-rule="evenodd"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" id="youtubeLink" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.9 7.1c.4.4.6 1.5.6 2.9s-.2 2.5-.6 2.9c-.4.4-1.4.6-4.9.6s-4.5-.2-4.9-.6c-.4-.4-.6-1.5-.6-2.9s.2-2.5.6-2.9c.4-.4 1.4-.6 4.9-.6s4.5.2 4.9.6ZM10.7 9.9v4.2l3.6-2.1-3.6-2.1Z" fill-rule="evenodd"/></svg>
+          </a>
+        </div>
+
+        <div class="legal">
+          <a href="#" data-legal="cookies">Aviso de Cookies</a>
+          <a href="#" data-legal="privacidade">Política de privacidade</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 GERTAXI - Mape Transportes. Todos os direitos reservados. &nbsp;|&nbsp; Desenvolvido por Gustavo Nogueira</p>
+  </footer>
+
+  <!-- Foto ampliada da frota -->
+  <dialog class="lightbox" id="lightbox" aria-label="Foto do veículo">
+    <button type="button" class="lightbox__close" id="lbClose" aria-label="Fechar">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <figure class="lightbox__fig">
+      <div class="lightbox__stage">
+        <img loading="lazy" decoding="async" id="lbImg" alt="">
+        <div class="lightbox__ph" id="lbPh"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 40V18a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v22h2v6h-6a6 6 0 0 1-12 0H26a6 6 0 0 1-12 0H6v-6h2Zm8-20v10h14V20H16Zm18 0v10h14V20H34Z"/></svg><span>Foto em breve</span></div>
+        <span class="lightbox__count" id="lbCount"></span>
+      </div>
+      <figcaption>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <button type="button" class="pill pill--orange" id="lbCta">Solicitar orçamento</button>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Próxima foto">›</button>
+  </dialog>
+
+  <!-- Janela dos avisos legais -->
+  <dialog class="legal-dialog" id="legalDialog">
+    <form method="dialog"><button class="legal-dialog__close" aria-label="Fechar">×</button></form>
+    <h2 id="legalTitle"></h2>
+    <div id="legalBody"></div>
+  </dialog>
+
+  <script>
+/* ==========================================================
+   GERTAXI — Script único
+   ========================================================== */
+
+/* ---------- CONFIGURAÇÕES (edite aqui) ---------- */
+const CONFIG = {
+  // URL que recebe os formulários (Formspree, EmailJS, backend próprio...).
+  // Vazio = o envio é apenas simulado (aparece a mensagem de sucesso).
+  formEndpoint: '',
+
+  // Envio por e-mail do formulário de Contato, conforme o "Assunto" escolhido.
+  // Usa o serviço FormSubmit (sem servidor). Na 1ª mensagem enviada para cada e-mail,
+  // o FormSubmit manda um e-mail de ativação para esse endereço: é só clicar em "Activate".
+  emailService: 'https://formsubmit.co/ajax/',
+  contactRouting: {
+    'Orçamento - Fretamento Contínuo': 'contato@gertaxi.com.br',
+    'Orçamento – Fretamento Eventual/Turismo': 'fretamento@gertaxi.com.br',
+    'Achados e Perdidos': 'setor.trafego@gertaxi.com.br',
+    'Reclamação': 'contato@gertaxi.com.br',
+    'Vaga de emprego': 'rhmape@gertaxi.com.br',
+    'Elogios e Sugestões': 'rhmape@gertaxi.com.br',
+    'Contato de Fornecedores / Parcerias': 'contato@gertaxi.com.br',
+    'Outros Assuntos': 'contato@gertaxi.com.br'
+  },
+
+  // Link do botão "CLIQUE PARA ACESSAR" do Canal de denúncias.
+  denunciasUrl: 'https://suavozdigital.com.br/canal/vadegertaxi',
+
+  // Botão "VER ÔNIBUS DISPONÍVEIS" (Contato). Por enquanto abre o WhatsApp com uma
+  // mensagem pronta; troque pelo link da página de seminovos quando existir.
+  onibusUrl: 'https://wa.me/5585999571170?text=' + encodeURIComponent('Olá! Tenho interesse nos ônibus seminovos da Gertaxi.'),
+
+  // Fotos extras de cada modelo da frota (aparecem na foto ampliada, com setas ‹ ›).
+  // Basta colocar o arquivo na mesma pasta do site e listar o nome aqui. Ex.: g7: ['g7-interior.jpg', 'g7-lateral.jpg']
+  fleetPhotos: { g7: ['assets/img/img-c9df9be716.webp', 'assets/img/img-6b5d1ad1da.webp'], invictus: ['assets/img/img-b7769244ee.webp', 'assets/img/img-d00754b3d5.webp', 'assets/img/img-29c66a0ea6.webp', 'assets/img/img-63f9f96ed7.webp'], campione: ['assets/img/img-c911bb76da.webp', 'assets/img/img-86e98c3d0a.webp', 'assets/img/img-cf096cec44.webp', 'assets/img/img-17c87b09ff.webp', 'assets/img/img-95ae881d40.webp', 'assets/img/img-a77c693a7e.webp', 'assets/img/img-bb898a8f3c.webp', 'assets/img/img-6e151bb13e.webp', 'assets/img/img-6f56426050.webp', 'assets/img/img-cd5abe5278.webp', 'assets/img/img-60816467c5.webp'], micro: ['assets/img/img-59fc326e1e.webp', 'assets/img/img-fe89a016bf.webp', 'assets/img/img-f474118973.webp', 'assets/img/img-06209899d7.webp', 'assets/img/img-83e8af94f4.webp', 'assets/img/img-bc894aadcd.webp'], sprinter: ['assets/img/img-39511b1a48.webp', 'assets/img/img-35a1a0936e.webp', 'assets/img/img-bee1c51600.webp', 'assets/img/img-6784704cff.webp'], leves: ['assets/img/img-5be940b679.webp', 'assets/img/img-58b6fc46c7.webp', 'assets/img/img-b7da9e08f4.webp', 'assets/img/img-539d1f20e4.webp'] },
+
+  // Link do YouTube (deixe vazio enquanto não houver canal).
+  youtubeUrl: 'https://youtube.com/@vadegertaxi'
+};
+
+/* ---------- Roteador entre as páginas ---------- */
+// Não depende do "#" da URL para funcionar: assim os botões também
+// funcionam quando o arquivo é aberto direto no celular (file://, content://, apps).
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('.nav__link');
+const nav = document.getElementById('nav');
+const toggle = document.getElementById('menuToggle');
+const validRoutes = [...pages].map(p => p.dataset.page);
+let currentRoute = null;
+
+function closeMenu() {
+  nav.classList.remove('open');
+  toggle.setAttribute('aria-expanded', 'false');
+}
+
+function scrollTopNow() {
+  const root = document.documentElement;
+  const prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.body.scrollTop = 0;
+  setTimeout(() => { root.style.scrollBehavior = prev; }, 60);
+}
+
+function routeFromHash() {
+  let id = '';
+  try { id = decodeURIComponent((location.hash || '').replace('#', '')); } catch (e) { id = ''; }
+  return validRoutes.includes(id) ? id : 'inicio';
+}
+
+function showPage(id) {
+  if (!validRoutes.includes(id)) id = 'inicio';
+  currentRoute = id;
+
+  pages.forEach(p => p.classList.toggle('active', p.dataset.page === id));
+  navLinks.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+
+  const active = document.querySelector('.page.active');
+  document.title = `${active.dataset.title} | Gertaxi`;
+  scrollTopNow();
+  closeMenu();
+  updateWpp();
+
+  if (id === 'inicio') startCounters();
+  if (id === 'servicos') revealLogos();
+  if (id === 'sobre-nos') { watchMap(); watchTimeline(); }
+}
+
+/* ---------- Botão flutuante do WhatsApp ----------
+   Início: aparece no topo e some aos poucos ao rolar. Serviços: sempre visível.
+   Sobre nós, Nossa Frota, Trabalhe Conosco e Contato: não aparece. */
+const WPP_FADE_PX = 320; // distância de rolagem até sumir por completo (Início)
+function updateWpp() {
+  const el = document.querySelector('.wpp');
+  if (!el) return;
+  let o = 0;
+  if (currentRoute === 'servicos') o = 1;
+  else if (currentRoute === 'inicio') o = Math.max(0, 1 - (window.scrollY || 0) / WPP_FADE_PX);
+  // Some ao chegar na faixa de políticas/cookies do rodapé, para não ficar por cima dela
+  const legal = document.querySelector('.footer .legal');
+  if (legal && o > 0) {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const gap = legal.getBoundingClientRect().top - (vh - 90);
+    o *= Math.min(1, Math.max(0, gap / 90));
+  }
+  el.style.opacity = String(o);
+  const on = o > 0.05;
+  el.style.visibility = on ? 'visible' : 'hidden';
+  el.style.pointerEvents = on ? 'auto' : 'none';
+}
+window.addEventListener('scroll', updateWpp, { passive: true });
+window.addEventListener('load', updateWpp);
+window.addEventListener('resize', updateWpp);
+
+function navigate(id) {
+  showPage(id);
+  try { history.pushState({ route: id }, '', '#' + id); } catch (e) { /* alguns ambientes bloqueiam; sem problema */ }
+}
+
+// Botão "voltar" do navegador
+window.addEventListener('popstate', () => showPage(routeFromHash()));
+window.addEventListener('hashchange', () => { if (routeFromHash() !== currentRoute) showPage(routeFromHash()); });
+
+// Qualquer link interno (#...) navega por aqui
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  e.preventDefault();
+  if (href === '#') return;
+  const id = href.slice(1);
+  if (!validRoutes.includes(id)) return;
+  if (id === currentRoute) { window.scrollTo({ top: 0, behavior: 'smooth' }); closeMenu(); return; }
+  navigate(id);
+});
+
+/* ---------- Menu mobile ---------- */
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+
+/* ---------- Contadores animados (Início) ---------- */
+const counters = document.querySelectorAll('.stat__value');
+let counterObserver = null;
+
+function animateCounter(el) {
+  const target = Number(el.dataset.target);
+  const prefix = el.dataset.prefix || '';
+  const start = performance.now();
+  const duration = 1400;
+  (function frame(now) {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = prefix + Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(frame);
+  })(start);
+}
+
+function startCounters() {
+  const box = document.querySelector('.numbers');
+  if (counterObserver) counterObserver.disconnect();
+  if (!box || !('IntersectionObserver' in window)) return;
+  // zera e só conta quando a seção "Nossos números" aparece na tela
+  counters.forEach(c => { c.textContent = (c.dataset.prefix || '') + '0'; });
+  counterObserver = new IntersectionObserver((entries, obs) => {
+    if (entries.some(en => en.isIntersecting)) {
+      counters.forEach(animateCounter);
+      obs.disconnect();
+    }
+  }, { threshold: 0.3, rootMargin: '0px 0px -12% 0px' });
+  // espera o scroll voltar ao topo antes de observar (evita disparo antecipado)
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (counterObserver) counterObserver.observe(box); }));
+}
+
+/* ---------- Logos dos clientes: entrada escalonada ---------- */
+const logoItems = document.querySelectorAll('.logo-item');
+let logoObserver = null;
+
+function revealLogos() {
+  logoItems.forEach((li, i) => { li.classList.remove('in'); li.style.setProperty('--d', `${(i % 5) * 90}ms`); });
+  if (!('IntersectionObserver' in window)) { logoItems.forEach(li => li.classList.add('in')); return; }
+  if (logoObserver) logoObserver.disconnect();
+  logoObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+    });
+  }, { threshold: 0.2 });
+  logoItems.forEach(li => logoObserver.observe(li));
+}
+
+/* ---------- Formulários ---------- */
+document.querySelectorAll('.js-form').forEach(form => {
+  const statusEl = form.querySelector('.form__status');
+  const fileInput = form.querySelector('input[type="file"]');
+  const fileName = form.querySelector('.file__name');
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files[0];
+      fileName.textContent = f ? f.name : 'Anexe o seu currículo';
+      fileInput.closest('.file').classList.remove('invalid');
+    });
+  }
+
+  form.addEventListener('input', e => e.target.classList?.remove('invalid'));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    statusEl.className = 'form__status';
+    statusEl.textContent = '';
+
+    let valid = true;
+    form.querySelectorAll('[required]').forEach(field => {
+      const bad = !field.value.trim() || (field.type === 'email' && !/^\S+@\S+\.\S+$/.test(field.value));
+      field.classList.toggle('invalid', bad);
+      if (bad) valid = false;
+    });
+
+    // Currículo: tipo e tamanho (até 5 MB)
+    if (fileInput && fileInput.files[0]) {
+      const f = fileInput.files[0];
+      const okType = /\.(pdf|docx?)$/i.test(f.name);
+      if (!okType || f.size > 5 * 1024 * 1024) {
+        fileInput.closest('.file').classList.add('invalid');
+        statusEl.classList.add('err');
+        statusEl.textContent = 'Anexe um arquivo PDF ou Word de até 5 MB.';
+        return;
+      }
+    }
+
+    const s = form.querySelector('[name="saida"]'), r = form.querySelector('[name="retorno"]');
+    if (s && r && s.value && r.value && r.value < s.value) {
+      r.classList.add('invalid');
+      statusEl.classList.add('err');
+      statusEl.textContent = 'A data de retorno deve ser depois da data de saída.';
+      return;
+    }
+
+    if (!valid) {
+      statusEl.classList.add('err');
+      statusEl.textContent = 'Preencha os campos obrigatórios corretamente.';
+      return;
+    }
+
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+
+    try {
+      const data = new FormData(form);
+      const routeField = form.dataset.route && form.querySelector('[name="' + form.dataset.route + '"]');
+      if ((routeField || form.dataset.to) && CONFIG.emailService) {
+        const to = form.dataset.to || CONFIG.contactRouting[routeField.value] || CONFIG.contactRouting['Outros Assuntos'];
+        if (!data.get('_honey')) {
+          const label = form.dataset.subject || routeField.value;
+          // e-mail com rótulos legíveis (data-label) e datas em dd/mm/aaaa
+          const out = new FormData();
+          form.querySelectorAll('[name]').forEach(f => {
+            if (f.type === 'file') { if (f.files[0]) out.set(f.dataset.label || f.name, f.files[0], f.files[0].name); return; }
+            if (f.name === '_honey' || !String(f.value).trim()) return;
+            out.set(f.dataset.label || f.name, f.type === 'date' ? f.value.split('-').reverse().join('/') : f.value);
+          });
+          const nomeField = form.querySelector('[name="nome"]');
+          const emailField = form.querySelector('[name="email"]');
+          out.set('_subject', 'Site Gertaxi — ' + label + ' — ' + (nomeField ? nomeField.value : ''));
+          out.set('_template', 'table');
+          out.set('_captcha', 'false');
+          out.set('_replyto', emailField ? emailField.value : '');
+          const res = await fetch(CONFIG.emailService + to, { method: 'POST', body: out, headers: { Accept: 'application/json' } });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok || String(body.success) === 'false') throw new Error('Falha no envio');
+        }
+      } else if (CONFIG.formEndpoint) {
+        const res = await fetch(CONFIG.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error('Falha no envio');
+      } else {
+        await new Promise(r => setTimeout(r, 600)); // simulação
+        console.log('Formulário (simulado):', Object.fromEntries(data.entries()));
+      }
+      statusEl.classList.add('ok');
+      statusEl.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
+      form.reset();
+      form.querySelectorAll('input[data-datetime]').forEach(i => { i.type = 'text'; });
+      form.querySelectorAll('[data-other]').forEach(sel => { const o = sel.form.querySelector('[name="' + sel.dataset.other + '"]'); if (o) { o.hidden = true; o.required = false; } });
+      if (fileName) fileName.textContent = 'Anexe o seu currículo';
+    } catch (err) {
+      statusEl.classList.add('err');
+      statusEl.textContent = 'Não foi possível enviar. Tente novamente em instantes.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+});
+
+/* ---------- Canal de denúncias ---------- */
+const reportBtn = document.getElementById('reportBtn');
+if (reportBtn) {
+  reportBtn.href = CONFIG.denunciasUrl;
+  if (/^https?:/i.test(CONFIG.denunciasUrl)) { reportBtn.target = '_blank'; reportBtn.rel = 'noopener noreferrer'; }
+}
+
+/* ---------- Ônibus seminovos ---------- */
+const fleetBtn = document.getElementById('fleetBtn');
+if (fleetBtn) { fleetBtn.href = CONFIG.onibusUrl; fleetBtn.target = '_blank'; fleetBtn.rel = 'noopener noreferrer'; }
+
+/* ---------- Mapa animado (Sobre nós) ---------- */
+const mapFrame = document.getElementById('mapFrame');
+let mapObserver = null;
+function playMap() { mapFrame.contentWindow?.postMessage('gertaxi-map-play', '*'); }
+function watchMap() {
+  if (!mapFrame || !('IntersectionObserver' in window)) return;
+  if (mapObserver) mapObserver.disconnect();
+  mapObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => { if (en.isIntersecting) { playMap(); obs.unobserve(en.target); } });
+  }, { threshold: 0.4 });
+  mapObserver.observe(mapFrame);
+}
+
+/* ---------- Linha do tempo (Sobre nós) ---------- */
+const timelineEl = document.getElementById('timeline');
+let timelineObserver = null;
+function playTimeline() {
+  timelineEl.classList.remove('is-playing');
+  void timelineEl.offsetWidth;            // reinicia as transições
+  timelineEl.classList.add('is-playing');
+}
+function watchTimeline() {
+  if (!timelineEl) return;
+  timelineEl.classList.remove('is-playing');
+  if (!('IntersectionObserver' in window)) { timelineEl.classList.add('is-playing'); return; }
+  if (timelineObserver) timelineObserver.disconnect();
+  timelineObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(en => { if (en.isIntersecting) { playTimeline(); obs.unobserve(en.target); } });
+  }, { threshold: 0.3 });
+  timelineObserver.observe(timelineEl);
+}
+if (timelineEl) timelineEl.addEventListener('click', playTimeline);
+
+/* ---------- Nossa Frota: fotos que se repetem no layout ---------- */
+document.querySelectorAll('img[data-clone]').forEach(img => {
+  const src = document.querySelector(img.dataset.clone);
+  if (src) img.src = src.src;
+});
+
+/* ---------- Nossa Frota: foto ampliada ---------- */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbStage = lb.querySelector('.lightbox__stage');
+const lbPrev = document.getElementById('lbPrev');
+const lbNext = document.getElementById('lbNext');
+let lbPhotos = [], lbIndex = 0;
+
+function lbRender() {
+  const has = lbPhotos.length > 0;
+  lbStage.classList.toggle('is-empty', !has);
+  if (has) { lbImg.src = lbPhotos[lbIndex]; }
+  const many = lbPhotos.length > 1;
+  lbPrev.hidden = lbNext.hidden = !many;
+  document.getElementById('lbCount').textContent = many ? `${lbIndex + 1} / ${lbPhotos.length}` : '';
+}
+function lbStep(d) {
+  if (lbPhotos.length < 2) return;
+  lbIndex = (lbIndex + d + lbPhotos.length) % lbPhotos.length;
+  lbRender();
+}
+function openLightbox(model) {
+  const card = document.querySelector(`.fleet-card[data-model="${model}"]`);
+  if (!card) return;
+  const mainImg = card.querySelector('.fleet-card__photo img');
+  lbPhotos = [mainImg ? mainImg.currentSrc || mainImg.src : null, ...((CONFIG.fleetPhotos || {})[model] || [])].filter(Boolean).map(hdSrc);
+  lbIndex = 0;
+  lbImg.alt = mainImg ? mainImg.alt : '';
+  document.getElementById('lbTitle').textContent = card.querySelector('h3').textContent;
+  document.getElementById('lbDesc').textContent = card.querySelector('p').textContent;
+  lbRender();
+  if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.fleet-card__photo, .fleet-card__more');
+  if (t) openLightbox(t.dataset.model);
+});
+document.getElementById('lbClose').addEventListener('click', () => lb.close());
+lbPrev.addEventListener('click', () => lbStep(-1));
+lbNext.addEventListener('click', () => lbStep(1));
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+// deslizar o dedo para trocar de foto
+let lbX = null;
+lbStage.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lbStage.addEventListener('touchend', e => {
+  if (lbX === null) return;
+  const dx = e.changedTouches[0].clientX - lbX; lbX = null;
+  if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1);
+});
+document.getElementById('lbCta').addEventListener('click', () => {
+  lb.close();
+  document.getElementById('fretamentoForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+/* ---------- Nossa Frota: campos de data e hora ---------- */
+function nowLocalISO() {
+  const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0, 16);
+}
+document.querySelectorAll('input[data-datetime]').forEach(inp => {
+  inp.addEventListener('focus', () => {
+    const kind = inp.dataset.datetime || 'datetime-local';
+    inp.type = kind;
+    if (kind === 'datetime-local') inp.min = nowLocalISO();
+    else if (kind === 'date') inp.min = nowLocalISO().slice(0, 10);
+    try { inp.showPicker && inp.showPicker(); } catch (e) { /* ok */ }
+  });
+  inp.addEventListener('blur', () => { if (!inp.value) inp.type = 'text'; });
+});
+// "Tipo de serviço: Outro" mostra um campo para o cliente escrever qual
+document.querySelectorAll('select[data-other]').forEach(sel => {
+  const other = sel.form.querySelector('[name="' + sel.dataset.other + '"]');
+  sel.addEventListener('change', () => {
+    const on = sel.value === 'Outro';
+    other.hidden = !on; other.required = on;
+    if (!on) { other.value = ''; other.classList.remove('invalid'); }
+  });
+});
+document.querySelectorAll('form').forEach(f => f.addEventListener('reset', () =>
+  setTimeout(() => f.querySelectorAll('input[data-datetime]').forEach(i => { i.type = 'text'; }), 0)));
+
+/* ---------- Qualidade por dispositivo + pré-carregamento ---------- */
+const DESKTOP_MQ = window.matchMedia('(min-width: 1024px)');
+const HD_FILES = new Set(["img-01b0918944.webp", "img-06209899d7.webp", "img-07ba025e1f.webp", "img-1504822873.webp", "img-17c87b09ff.webp", "img-29c66a0ea6.webp", "img-35a1a0936e.webp", "img-377fdd0adf.webp", "img-39511b1a48.webp", "img-3a2f77e488.webp", "img-3d94652e78.webp", "img-4a3a37b267.webp", "img-4a589215d3.webp", "img-539d1f20e4.webp", "img-53a46974a8.webp", "img-58b6fc46c7.webp", "img-59fc326e1e.webp", "img-5be940b679.webp", "img-60816467c5.webp", "img-630733b9a4.webp", "img-63f9f96ed7.webp", "img-656540865b.webp", "img-65934459c0.webp", "img-6784704cff.webp", "img-69d9a8e267.webp", "img-6b5d1ad1da.webp", "img-6be24bda1f.webp", "img-6e151bb13e.webp", "img-6f56426050.webp", "img-74a26c4c1e.webp", "img-7cb90efb7f.webp", "img-83e8af94f4.webp", "img-86e98c3d0a.webp", "img-95ae881d40.webp", "img-9bc7069f41.webp", "img-a59fac3667.webp", "img-a76bfba626.webp", "img-a77c693a7e.webp", "img-ae298f946e.webp", "img-b7769244ee.webp", "img-b7da9e08f4.webp", "img-bb898a8f3c.webp", "img-bc894aadcd.webp", "img-bee1c51600.webp", "img-c911bb76da.webp", "img-c9df9be716.webp", "img-cd5abe5278.webp", "img-cf096cec44.webp", "img-d00754b3d5.webp", "img-f474118973.webp", "img-fc9b86eafc.webp", "img-fe89a016bf.webp", "img-ffc2c750da.webp"]);
+function hdSrc(p) {
+  if (!DESKTOP_MQ.matches || !p) return p;
+  const m = String(p).match(/assets\/img\/(img-[0-9a-f]+\.webp)/);
+  return m && HD_FILES.has(m[1]) ? 'assets/img/hd/' + m[1] : p;
+}
+function warm(url) { const i = new Image(); i.decoding = 'async'; i.src = url; }
+function idle(fn) { (window.requestIdleCallback || (f => setTimeout(f, 1200)))(fn); }
+window.addEventListener('load', () => idle(() => {
+  const saver = navigator.connection && navigator.connection.saveData;
+  // logos dos clientes (desktop): baixam em segundo plano para já estarem prontas ao abrir "Serviços"
+  if (!DESKTOP_MQ.matches || saver) return;
+  document.querySelectorAll('.logo-item img').forEach(im => warm(im.getAttribute('src')));
+  // desktop: aquece capas e imagens grandes das demais páginas
+  ['assets/img/hd/img-4a589215d3.webp','assets/img/hd/img-07ba025e1f.webp'].forEach(warm);
+  document.querySelectorAll('picture source[srcset]').forEach(so => warm(so.getAttribute('srcset')));
+}));
+
+/* ---------- YouTube ---------- */
+const yt = document.getElementById('youtubeLink');
+if (yt && CONFIG.youtubeUrl) yt.href = CONFIG.youtubeUrl;
+
+/* ---------- Avisos legais (modal) ---------- */
+const LEGAL = {
+  cookies: {
+    title: 'Aviso de Cookies',
+    body: `
+      <p>Este site utiliza cookies e tecnologias semelhantes para garantir o seu funcionamento correto e para entender como ele é utilizado, a fim de melhorar a sua experiência de navegação.</p>
+      <p>Os cookies estritamente necessários não podem ser desativados. Você pode apagar ou bloquear os demais nas configurações do seu navegador a qualquer momento.</p>
+      <p>Ao continuar navegando, você concorda com o uso de cookies conforme este aviso. Dúvidas? Escreva para <a href="mailto:contato@gertaxi.com.br"><b>contato@gertaxi.com.br</b></a>.</p>`
+  },
+  privacidade: {
+    title: 'Política de privacidade',
+    body: `
+      <p>A Gertaxi respeita a sua privacidade e trata os dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).</p>
+      <p><b>Dados coletados:</b> nome, e-mail, telefone, mensagem e, no caso de candidatos, o currículo enviado — apenas quando você os informa nos formulários do site.</p>
+      <p><b>Finalidade:</b> responder às suas solicitações, apresentar propostas comerciais e conduzir processos seletivos. Seus dados não são vendidos nem compartilhados para fins comerciais de terceiros.</p>
+      <p><b>Seus direitos:</b> você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail <a href="mailto:contato@gertaxi.com.br"><b>contato@gertaxi.com.br</b></a>.</p>`
+  }
+};
+
+const dialog = document.getElementById('legalDialog');
+document.querySelectorAll('[data-legal]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const item = LEGAL[a.dataset.legal];
+    document.getElementById('legalTitle').textContent = item.title;
+    document.getElementById('legalBody').innerHTML = item.body;
+    if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+  });
+});
+dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+/* ---------- Início ---------- */
+showPage(routeFromHash());
+
+</script>
+
+<!-- Botão flutuante do WhatsApp (número: 85 99992-0578) -->
+<style>
+.wpp{opacity:0;visibility:hidden;transition:opacity .2s linear,visibility .2s;position:fixed;right:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Kanit',sans-serif}
+.wpp__label{background:#fff;color:#1E1E1E;font-size:15px;font-weight:500;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap}
+.wpp__btn{position:relative;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(37,211,102,.45);transition:transform .2s}
+.wpp__btn svg{width:34px;height:34px;fill:#fff}
+.wpp__btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.5;animation:wppPulse 2.4s ease-out infinite;z-index:-1}
+.wpp:hover .wpp__btn{transform:scale(1.08)}
+@keyframes wppPulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+@media (max-width:640px){.wpp{right:14px;bottom:14px}.wpp__label{display:none}.wpp__btn{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.wpp__btn::before{animation:none}}
+</style>
+<a class="wpp" href="https://wa.me/5585999920578?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Gertaxi%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Gertaxi pelo WhatsApp">
+  <span class="wpp__label">Fale conosco</span>
+  <span class="wpp__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+</a>
+
+</body>
+</html>
