@@ -1,4 +1,49 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+  PENDÊNCIAS — atualizado em 02/12/2026 (versão em pasta, otimizada)
+
+  ANTES DE PUBLICAR
+  1. Peso: RESOLVIDO. Imagens na pasta assets/ (WebP), carregamento sob
+     demanda; 1ª carga ~0,4 MB (era 9,5 MB). Ao publicar, enviar a pasta
+     inteira (index.html + assets/) e ativar cache/compressão no servidor.
+  2. Formulários: enviados pelo Worker (worker.js) via Resend. Ver README-ENVIO.md:
+     criar a chave RESEND_API_KEY, verificar o domínio no Resend e testar um
+     envio real em cada formulário (inclusive o currículo em anexo).
+
+  CONTEÚDO (depende de você)
+  3. Aviso de Cookies e Política de privacidade: textos de exemplo; trocar
+     pelos textos reais (LGPD).
+  4. Link do YouTube — RESOLVIDO (https://youtube.com/@vadegertaxi).
+  5. Van Sprinter — RESOLVIDO (5 fotos).
+
+  SEO E COMPARTILHAMENTO (dependem do domínio)
+  6. Imagem de compartilhamento: imagem pronta (assets/img/og-gertaxi.jpg) e
+     etiquetas no <head>; domínio vadegertaxi.com.br já configurado; testar colando o link no WhatsApp após publicar.
+  7. Endereço próprio por aba, sitemap e robots.txt.
+
+  ANTES DE DIVULGAR
+  8. Definir hospedagem e domínio.
+  9. Testes em iPhone e Android reais — FEITO (inclui a vinheta em MP4).
+
+  DECIDIDO (sem ação)
+  - Início: campo "Assunto" fica como texto livre.
+  - Fotos do Paradiso G7 com pintura antiga: mantidas.
+  - Back end: apenas o worker.js (Cloudflare) para enviar os formulários.
+
+  JÁ FEITO
+  - Formulários: Contato por assunto, orçamento de fretamento
+    (-> fretamento@), Início (-> contato@), Trabalhe Conosco (-> rhmape@
+    com currículo em anexo).
+  - Botão de WhatsApp (Início e Serviços), "Ver ônibus" (85 99957-1170).
+  - Galerias da frota (Veículos leves com 5 fotos), favicon, descrição do
+    Google, logo Gertaxi, nova foto dos colaboradores em Trabalhe Conosco.
+  - Mobile: topo de Serviços, "Vamos conversar?", mapa "Onde estamos",
+    botões do Contato padronizados.
+  - Contador "Nossos números" só conta ao chegar na seção.
+  - Vinheta de abertura (formação do G, ~3 s, uma vez por visita).
+  ============================================================
+-->
 
 <html lang="pt-BR">
 <head>
@@ -435,7 +480,10 @@ ul { list-style: none; }
   font-size: 17px;
   font-weight: 400;
 }
-.form__status.ok  { color: #1E7B34; }
+.form__status.ok  { color: var(--orange-dark); font-weight: 600; }
+.form__status.wait { color: #666; }
+.form__status.wait::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border: 2px solid #ccc; border-top-color: var(--orange); border-radius: 50%; vertical-align: -1px; animation: gtxspin .7s linear infinite; }
+@keyframes gtxspin { to { transform: rotate(360deg); } }
 .form__status.err { color: #D93025; }
 
 /* ---------- Rodapé ---------- */
@@ -1809,10 +1857,10 @@ Promise.all(imgs.map(i=&gt;i.decode?i.decode().catch(()=&gt;{}):0).concat([docum
             <form class="line-form js-form" data-route="assunto" novalidate>
               <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
               <div class="line-form__grid">
-                <input type="text"  name="nome"     placeholder="Seu nome" required autocomplete="name">
-                <input type="email" name="email"    placeholder="Endereço de e-mail" required autocomplete="email">
-                <input type="tel"   name="telefone" placeholder="Número para contato" autocomplete="tel">
-                <select name="assunto" required>
+                <input type="text"  name="nome" data-label="Nome"     placeholder="Seu nome" required autocomplete="name">
+                <input type="email" name="email" data-label="E-mail"    placeholder="Endereço de e-mail" required autocomplete="email">
+                <input type="tel"   name="telefone" data-label="Telefone" placeholder="Número para contato" autocomplete="tel">
+                <select name="assunto" data-label="Assunto" required>
                   <option value="" disabled selected hidden>Assunto</option>
                   <option>Orçamento - Fretamento Contínuo</option>
                   <option>Orçamento – Fretamento Eventual/Turismo</option>
@@ -1824,7 +1872,7 @@ Promise.all(imgs.map(i=&gt;i.decode?i.decode().catch(()=&gt;{}):0).concat([docum
                   <option>Outros Assuntos</option>
                 </select>
               </div>
-              <textarea name="mensagem" placeholder="Sua mensagem" required rows="2"></textarea>
+              <textarea name="mensagem" data-label="Mensagem" placeholder="Sua mensagem" required rows="2"></textarea>
               <button type="submit" class="btn-send">ENVIAR <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button>
               <p class="form__status" role="status" aria-live="polite"></p>
             </form>
@@ -1947,9 +1995,12 @@ const CONFIG = {
   formEndpoint: '',
 
   // Envio por e-mail do formulário de Contato, conforme o "Assunto" escolhido.
-  // Usa o serviço FormSubmit (sem servidor). Na 1ª mensagem enviada para cada e-mail,
-  // o FormSubmit manda um e-mail de ativação para esse endereço: é só clicar em "Activate".
-  emailService: 'https://formsubmit.co/ajax/',
+  // Enviado ao Worker "gertaxi-envio" no Cloudflare (worker-envio.js), que entrega o e-mail pelo servidor SMTP da própria empresa (Zoho).
+  // Os destinos permitidos também ficam listados no worker.js (ALLOWED_TO).
+  emailService: 'https://gertaxi-envio.gutsz-ng.workers.dev',
+  // Só se o serviço de envio exigir uma chave (ex.: Web3Forms usa o campo "access_key"). Vazio = não envia chave.
+  emailKey: '',
+  emailKeyField: 'access_key',
   contactRouting: {
     'Orçamento - Fretamento Contínuo': 'contato@gertaxi.com.br',
     'Orçamento – Fretamento Eventual/Turismo': 'fretamento@gertaxi.com.br',
@@ -2186,6 +2237,8 @@ document.querySelectorAll('.js-form').forEach(form => {
 
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
+    statusEl.classList.remove('ok', 'err'); statusEl.classList.add('wait');
+    statusEl.textContent = 'Enviando sua mensagem…';
 
     try {
       const data = new FormData(form);
@@ -2204,12 +2257,16 @@ document.querySelectorAll('.js-form').forEach(form => {
           const nomeField = form.querySelector('[name="nome"]');
           const emailField = form.querySelector('[name="email"]');
           out.set('_subject', 'Site Gertaxi — ' + label + ' — ' + (nomeField ? nomeField.value : ''));
-          out.set('_template', 'table');
-          out.set('_captcha', 'false');
+          out.set('_to', to);
+          if (CONFIG.emailKey) out.set(CONFIG.emailKeyField, CONFIG.emailKey);
           out.set('_replyto', emailField ? emailField.value : '');
-          const res = await fetch(CONFIG.emailService + to, { method: 'POST', body: out, headers: { Accept: 'application/json' } });
-          const body = await res.json().catch(() => ({}));
-          if (!res.ok || String(body.success) === 'false') throw new Error('Falha no envio');
+          const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 20000); // não deixa o botão preso se o serviço demorar
+          let res, body;
+          try {
+            res = await fetch(CONFIG.emailService, { method: 'POST', body: out, headers: { Accept: 'application/json' }, signal: ctrl.signal });
+            body = await res.json().catch(() => ({}));
+          } finally { clearTimeout(tm); }
+          if (!res.ok || String(body.success) === 'false') { console.error('Envio:', res.status, body); throw new Error('Falha no envio'); }
         }
       } else if (CONFIG.formEndpoint) {
         const res = await fetch(CONFIG.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
@@ -2218,14 +2275,14 @@ document.querySelectorAll('.js-form').forEach(form => {
         await new Promise(r => setTimeout(r, 600)); // simulação
         console.log('Formulário (simulado):', Object.fromEntries(data.entries()));
       }
-      statusEl.classList.add('ok');
+      statusEl.classList.remove('wait'); statusEl.classList.add('ok');
       statusEl.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
       form.reset();
       form.querySelectorAll('input[data-datetime]').forEach(i => { i.type = 'text'; });
       form.querySelectorAll('[data-other]').forEach(sel => { const o = sel.form.querySelector('[name="' + sel.dataset.other + '"]'); if (o) { o.hidden = true; o.required = false; } });
       if (fileName) fileName.textContent = 'Anexe o seu currículo';
     } catch (err) {
-      statusEl.classList.add('err');
+      statusEl.classList.remove('wait'); statusEl.classList.add('err');
       statusEl.textContent = 'Não foi possível enviar. Tente novamente em instantes.';
     } finally {
       btn.disabled = false;
